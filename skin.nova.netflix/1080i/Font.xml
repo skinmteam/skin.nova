@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fonts>
+  <fontset id="Nova" unicode="true">
+    <font>
+      <name>NovaSmall</name><filename>Arial.ttf</filename><size>24</size>
+    </font>
+    <font>
+      <name>NovaInfo</name><filename>Arial.ttf</filename><size>34</size>
+    </font>
+    <font>
+      <name>NovaMenu</name><filename>Arial.ttf</filename><size>32</size>
+    </font>
+    <font>
+      <name>NovaTitle</name><filename>Arial.ttf</filename><size>52</size>
+    </font>
+    <font>
+      <name>NovaLogo</name><filename>Arial.ttf</filename><size>72</size>
+    </font>
+  </fontset>
+</fonts>
