@@ -1,0 +1,22 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Nova Netflix Skin\n"
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#31000"
+msgid "Nova Netflix"
+msgstr "Nova Netflix"
+
+msgctxt "#31001"
+msgid "Explore movies"
+msgstr "Explorar filmes"
+
+msgctxt "#31002"
+msgid "Explore TV shows"
+msgstr "Explorar séries"
+
+msgctxt "#31003"
+msgid "My library"
+msgstr "Minha biblioteca"
