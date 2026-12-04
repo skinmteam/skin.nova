@@ -3,7 +3,7 @@
   <requires>
     <import addon="xbmc.gui" version="5.15.0"/>
   </requires>
-  <extension point="xbmc.gui.skin" />
+  <extension point="xbmc.gui.skin" defaultresolution="1080i" default="Home.xml" effectslowdown="1"/>
   <extension point="xbmc.addon.metadata">
     <summary lang="pt_BR">Skin Kodi com interface de streaming escura, inspirada no estilo Netflix.</summary>
     <description lang="pt_BR">Skin independente em desenvolvimento, com tela inicial cinematográfica e navegação por controle remoto.</description>
