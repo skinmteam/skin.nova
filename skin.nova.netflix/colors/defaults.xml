@@ -1,7 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<colors>
-  <color name="白">FFFFFFFF</color>
-  <color name="VermelhoNova">FFDB2027</color>
-  <color name="CinzaNova">FFCCCCCC</color>
-  <color name="PretoNova">FF101010</color>
-</colors>
+<?xml version="1.0" encoding="UTF-8"?><colors><color name="NovaRed">FFE50914</color><color name="NovaWhite">FFFFFFFF</color><color name="NovaMuted">FFB3B3B3</color><color name="NovaBackground">FF090909</color></colors>
