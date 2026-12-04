@@ -1,0 +1,38 @@
+name: Build Nova Kodi Skin
+on:
+  push:
+    branches: [main]
+    paths: ['skin.nova.netflix/**','.github/workflows/nova-skin-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: nova-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python skin.nova.netflix/tools/generate_artwork.py
+      - name: Validate and package
+        run: |
+          python -c "import pathlib,xml.etree.ElementTree as E; fs=list(pathlib.Path('skin.nova.netflix').rglob('*.xml')); [E.parse(f) for f in fs]; print('XML valid:',len(fs))"
+          python skin.nova.netflix/tools/package.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
