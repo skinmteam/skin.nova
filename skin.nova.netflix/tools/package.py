@@ -4,6 +4,7 @@ r=Path(__file__).resolve().parents[1];s=Path('site');rep=s/'skin.nova.netflix/re
 with zipfile.ZipFile(zpath,'w',zipfile.ZIP_DEFLATED) as z:
  for f in r.rglob('*'):
   if f.is_file() and f.name!='README.md':z.write(f,f.relative_to(r.parent))
+shutil.copy2(zpath,rep/f'skin.nova.netflix-{v}.zip')
 base='https://skinmteam.github.io/skin.nova/skin.nova.netflix/repository.nova/'
 addon=f'''<?xml version="1.0"?><addon id="repository.nova" name="Nova Repository" version="1.0.0" provider-name="skinmteam"><extension point="xbmc.addon.repository"><info>{base}addons.xml</info><checksum>{base}addons.xml.md5</checksum><datadir zip="true">{base}</datadir></extension><extension point="xbmc.addon.metadata"><summary>Nova Kodi Repository</summary><description>Nova Skin</description><platform>all</platform><license>GPL-2.0-or-later</license></extension></addon>'''
 (rep/'repository.nova').mkdir(exist_ok=True);(rep/'repository.nova/addon.xml').write_text(addon)
