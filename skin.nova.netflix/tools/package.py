@@ -242,7 +242,7 @@ for required in (
     require(required in home, f"Home is missing expected feature: {required}")
 
 category_window = (ROOT / "1080i/custom11100.xml").read_text(encoding="utf-8")
-for required in ("<window id=\"1100\">", "Skin.SetString(NovaCategory1Name)", "Skin.SetPath(NovaCategory1Path)",
+for required in ("<window id=\"11100\">", "Skin.SetString(NovaCategory1Name)", "Skin.SetPath(NovaCategory1Path)",
                  "Skin.Reset(NovaCategory6Name)", "Skin.Reset(NovaCategory6Path)"):
     require(required in category_window, f"Custom category manager is missing: {required}")
 includes_window = (ROOT / "1080i/Includes.xml").read_text(encoding="utf-8")
@@ -275,7 +275,6 @@ require('<window id="music">' in music_window and "<content" in music_window,
 for obsolete_window in (
     "CustomCategories.xml", "NovaSettings.xml", "Movies.xml", "TVShows.xml",
     "Music.xml", "custom1100.xml", "custom1101.xml",
-    "
 ):
     require(not (ROOT / "1080i" / obsolete_window).exists(),
             f"Obsolete, non-standard window file remains: {obsolete_window}")
@@ -428,6 +427,14 @@ require(visible_files == [repository_zip_name],
         f"Public root must expose only {repository_zip_name}; found {visible_files}")
 require({path.name for path in SITE.glob("*.zip")} == {repository_zip_name},
         "An extra ZIP is present in the public root")
+require((SITE / "addons.xml").is_file()
+        and (SITE / "addons.xml.md5").is_file(),
+        "The master catalog and its checksum must be published at the HTTP root")
+require((SITE / ADDON_ID / skin_zip.name).is_file(),
+        "The skin ZIP must be located in /skin.nova.netflix/ at the HTTP root")
+require((SITE / REPOSITORY_ID / "icon.png").is_file()
+        and (SITE / REPOSITORY_ID / "fanart.jpg").is_file(),
+        "Repository add-on art must be served from /repository.nova/")
 
 # Validate feed, checksums, package equality and Kodi datadir paths.
 feed_root = ET.parse(addons_path).getroot()
@@ -464,6 +471,10 @@ require((skin_data / skin_zip.name).read_bytes() == skin_zip.read_bytes(),
         "Skin ZIP copied to datadir differs from generated package")
 require((repository_folder / repository_zip_name).read_bytes() == repository_zip.read_bytes(),
         "Repository ZIP copied to datadir differs from bootstrap package")
+require(addons_path == SITE / "addons.xml",
+        "Kodi master catalog is not at the declared HTTP root")
+require(feed_md5_path == SITE / "addons.xml.md5",
+        "Kodi catalog checksum is not at the declared HTTP root")
 
 shutil.rmtree(WORK)
 print("Kodi site validation OK.")
