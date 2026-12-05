@@ -1,5 +1,5 @@
 NOVA 0.4.4 / Repository 1.0.9
-- Reduz a dependência mínima xbmc.gui para 5.10.0, incluindo Kodi Krypton 17, e adiciona essa versão à matriz de validação.
+- Define a dependência mínima xbmc.gui em 5.12.0, compatível com Kodi Krypton 17 e posteriores; a matriz de validação começa nessa versão.
 - Reorganiza o repositório para o layout HTTP padrão do Kodi: addons.xml e checksum na raiz; ZIP da skin em /skin.nova.netflix/; assets em /skin.nova.netflix/ e /repository.nova/.
 - O ZIP de bootstrap repository.nova-1.0.9.zip permanece como o único ZIP visível na página inicial.
 - Corrige os IDs de janelas personalizadas para a faixa oficial 11100–11199, com os nomes custom11100.xml e custom11101.xml e navegação atualizada.
