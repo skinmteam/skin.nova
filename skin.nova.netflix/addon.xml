@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="skin.nova.netflix" name="NOVA Netflix-style" version="0.4.1" provider-name="skinmteam">
+<addon id="skin.nova.netflix" name="NOVA Netflix-style" version="0.4.2" provider-name="skinmteam">
   <requires>
     <import addon="xbmc.gui" version="5.14.0"/>
   </requires>
