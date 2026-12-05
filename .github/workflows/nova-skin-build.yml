@@ -1,8 +1,10 @@
-name: Build Nova Kodi Skin
+name: Build Nova Kodi Skin and publish GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['skin.nova.netflix/**','.github/workflows/nova-skin-build.yml']
+    paths:
+      - 'skin.nova.netflix/**'
+      - '.github/workflows/nova-skin-build.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,18 +16,28 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow
-      - run: python skin.nova.netflix/tools/generate_artwork.py
-      - name: Validate and package
+      - name: Install artwork builder and Kodi's official add-on checker
+        run: python -m pip install --disable-pip-version-check Pillow kodi-addon-checker
+      - name: Generate NOVA artwork
+        run: python skin.nova.netflix/tools/generate_artwork.py
+      - name: Build real ZIP packages, repository feed and Kodi-readable site listing
+        run: python skin.nova.netflix/tools/package.py
+      - name: Check both add-ons with Kodi's official checker
         run: |
-          python -c "import pathlib,xml.etree.ElementTree as E; fs=list(pathlib.Path('skin.nova.netflix').rglob('*.xml')); [E.parse(f) for f in fs]; print('XML valid:',len(fs))"
-          python skin.nova.netflix/tools/package.py
-      - uses: actions/upload-pages-artifact@v3
+          rm -rf .kodi-check
+          mkdir -p .kodi-check/skin .kodi-check/repository.nova
+          unzip -q site/skin.nova.netflix-0.2.2.zip -d .kodi-check/skin
+          cp site/skin.nova.netflix/repository.nova/repository.nova/addon.xml .kodi-check/repository.nova/
+          cp skin.nova.netflix/icon.png skin.nova.netflix/fanart.jpg .kodi-check/repository.nova/
+          python skin.nova.netflix/tools/run_kodi_addon_checker.py --branch matrix --skip-dependency-checks .kodi-check/skin/skin.nova.netflix .kodi-check/repository.nova
+      - name: Upload validated site for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
   deploy:
