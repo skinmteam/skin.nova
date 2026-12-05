@@ -42,7 +42,7 @@
     </control>
     <control type="button" id="9410">
       <left>82</left><top>542</top><width>230</width><height>58</height>
-      <label>▶  Assistir</label><font>NovaMenu</font><textcolor>NovaWhite</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <label>$LOCALIZE[31004]</label><font>NovaMenu</font><textcolor>NovaWhite</textcolor><focusedcolor>NovaWhite</focusedcolor>
       <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
       <onclick>PlayMedia($INFO[Container(9400).ListItem.FileNameAndPath])</onclick>
       <onup>9000</onup><ondown>9300</ondown><onright>9411</onright>
@@ -50,44 +50,44 @@
     </control>
     <control type="button" id="9411">
       <left>328</left><top>542</top><width>270</width><height>58</height>
-      <label>Mais informações</label><font>NovaMenu</font><textcolor>NovaWhite</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <label>$LOCALIZE[31005]</label><font>NovaMenu</font><textcolor>NovaWhite</textcolor><focusedcolor>NovaWhite</focusedcolor>
       <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
       <onclick>Action(Info)</onclick><onup>9000</onup><ondown>9300</ondown><onleft>9410</onleft><onright>9400</onright>
       <visible>!Container(9400).IsEmpty</visible>
     </control>
     <control type="label">
       <left>86</left><top>292</top><width>1050</width><height>95</height>
-      <label>Seu cinema começa aqui</label><font>NovaHero</font><textcolor>NovaWhite</textcolor>
+      <label>$LOCALIZE[31006]</label><font>NovaHero</font><textcolor>NovaWhite</textcolor>
       <visible>Container(9400).IsEmpty</visible>
     </control>
     <control type="textbox">
       <left>86</left><top>395</top><width>950</width><height>110</height>
-      <label>Adicione suas pastas de filmes e séries à biblioteca do Kodi. Quando o provedor TMDb estiver configurado, os pôsteres, as sinopses, a data de estreia e as avaliações aparecerão automaticamente nesta tela.</label>
+      <label>$LOCALIZE[31007]</label>
       <font>NovaInfo</font><textcolor>NovaMuted</textcolor><wrapmultiline>true</wrapmultiline>
       <visible>Container(9400).IsEmpty</visible>
     </control>
 
     <control type="label">
       <left>76</left><top>626</top><width>900</width><height>42</height>
-      <label>EXPLORE POR CATEGORIA</label><font>NovaTitle</font><textcolor>NovaWhite</textcolor>
+      <label>$LOCALIZE[31008]</label><font>NovaTitle</font><textcolor>NovaWhite</textcolor>
     </control>
     <control type="panel" id="9300">
       <left>68</left><top>672</top><width>1780</width><height>62</height>
       <orientation>horizontal</orientation><itemgap>12</itemgap><scrolltime>220</scrolltime>
       <onup>9410</onup><ondown>9400</ondown>
       <content>
-        <item id="1"><label>Minha lista</label><onclick>ActivateWindow(Favourites)</onclick></item>
-        <item id="2"><label>Em alta</label><onclick>SetFocus(9400)</onclick></item>
-        <item id="3"><label>Filmes</label><onclick>ActivateWindow(Videos,videodb://movies/titles/,return)</onclick></item>
-        <item id="4"><label>Séries</label><onclick>ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick></item>
-        <item id="5"><label>Gêneros</label><onclick>ActivateWindow(1100)</onclick></item>
+        <item id="1"><label>$LOCALIZE[31009]</label><onclick>ActivateWindow(Favourites)</onclick></item>
+        <item id="2"><label>$LOCALIZE[31010]</label><onclick>SetFocus(9400)</onclick></item>
+        <item id="3"><label>$LOCALIZE[31011]</label><onclick>ActivateWindow(Videos,videodb://movies/titles/,return)</onclick></item>
+        <item id="4"><label>$LOCALIZE[31012]</label><onclick>ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick></item>
+        <item id="5"><label>$LOCALIZE[31013]</label><onclick>ActivateWindow(1100)</onclick></item>
         <item id="6"><label>$INFO[Skin.String(NovaCategory1Name)]</label><onclick>ActivateWindow(Videos,$INFO[Skin.String(NovaCategory1Path)],return)</onclick><visible>!String.IsEmpty(Skin.String(NovaCategory1Name)) + !String.IsEmpty(Skin.String(NovaCategory1Path))</visible></item>
         <item id="7"><label>$INFO[Skin.String(NovaCategory2Name)]</label><onclick>ActivateWindow(Videos,$INFO[Skin.String(NovaCategory2Path)],return)</onclick><visible>!String.IsEmpty(Skin.String(NovaCategory2Name)) + !String.IsEmpty(Skin.String(NovaCategory2Path))</visible></item>
         <item id="8"><label>$INFO[Skin.String(NovaCategory3Name)]</label><onclick>ActivateWindow(Videos,$INFO[Skin.String(NovaCategory3Path)],return)</onclick><visible>!String.IsEmpty(Skin.String(NovaCategory3Name)) + !String.IsEmpty(Skin.String(NovaCategory3Path))</visible></item>
         <item id="9"><label>$INFO[Skin.String(NovaCategory4Name)]</label><onclick>ActivateWindow(Videos,$INFO[Skin.String(NovaCategory4Path)],return)</onclick><visible>!String.IsEmpty(Skin.String(NovaCategory4Name)) + !String.IsEmpty(Skin.String(NovaCategory4Path))</visible></item>
         <item id="10"><label>$INFO[Skin.String(NovaCategory5Name)]</label><onclick>ActivateWindow(Videos,$INFO[Skin.String(NovaCategory5Path)],return)</onclick><visible>!String.IsEmpty(Skin.String(NovaCategory5Name)) + !String.IsEmpty(Skin.String(NovaCategory5Path))</visible></item>
         <item id="11"><label>$INFO[Skin.String(NovaCategory6Name)]</label><onclick>ActivateWindow(Videos,$INFO[Skin.String(NovaCategory6Path)],return)</onclick><visible>!String.IsEmpty(Skin.String(NovaCategory6Name)) + !String.IsEmpty(Skin.String(NovaCategory6Path))</visible></item>
-        <item id="12"><label>+ Criar categoria</label><onclick>ActivateWindow(1100)</onclick></item>
+        <item id="12"><label>$LOCALIZE[31014]</label><onclick>ActivateWindow(1100)</onclick></item>
       </content>
       <itemlayout width="178" height="56">
         <control type="image"><left>0</left><top>0</top><width>178</width><height>50</height><texture>media/chip.png</texture></control>
@@ -101,7 +101,7 @@
 
     <control type="label">
       <left>76</left><top>752</top><width>1000</width><height>42</height>
-      <label>TOP 10  •  MAIS BEM AVALIADOS DA SUA BIBLIOTECA</label><font>NovaTitle</font><textcolor>NovaWhite</textcolor>
+      <label>$LOCALIZE[31015]</label><font>NovaTitle</font><textcolor>NovaWhite</textcolor>
     </control>
     <control type="panel" id="9400">
       <left>66</left><top>800</top><width>1790</width><height>260</height>
@@ -121,7 +121,7 @@
     </control>
     <control type="button" id="9490">
       <left>1635</left><top>752</top><width>220</width><height>42</height>
-      <label>Ver todos</label><font>NovaSmall</font><textcolor>NovaFocus</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <label>$LOCALIZE[31016]</label><font>NovaSmall</font><textcolor>NovaFocus</textcolor><focusedcolor>NovaWhite</focusedcolor>
       <onclick>ActivateWindow(Videos,videodb://movies/titles/,return)</onclick><onleft>9400</onleft><ondown>9400</ondown>
     </control>
   </controls>
