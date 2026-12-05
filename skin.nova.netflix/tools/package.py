@@ -158,8 +158,8 @@ require(metadata_extension.find("summary[@lang='en_GB']") is not None,
 require(metadata_extension.find("description[@lang='en_GB']") is not None,
         "Skin must include an en_GB description")
 gui_import = skin_manifest.find("requires/import[@addon='xbmc.gui']")
-require(gui_import is not None and gui_import.attrib.get("version") == "5.12.0",
-        "NOVA must declare the validated Kodi Krypton+ xbmc.gui ABI")
+require(gui_import is not None and gui_import.attrib.get("version") == "5.10.0",
+        "NOVA must declare the validated Kodi Jarvis+ xbmc.gui ABI")
 require((ROOT / "language/resource.language.en_gb/strings.po").is_file(),
         "Required en_GB language strings are missing")
 require((ROOT / "language/resource.language.pt_br/strings.po").is_file(),
