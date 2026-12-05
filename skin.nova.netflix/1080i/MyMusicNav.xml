@@ -9,7 +9,7 @@
     <include>NovaTopBar</include>
     <control type="label">
       <left>78</left><top>126</top><width>1300</width><height>72</height>
-      <label>MÚSICA</label><font>NovaHero</font><textcolor>NovaWhite</textcolor>
+      <label>$LOCALIZE[31019]</label><font>NovaHero</font><textcolor>NovaWhite</textcolor>
     </control>
     <control type="label">
       <left>82</left><top>202</top><width>1350</width><height>42</height>
@@ -48,7 +48,7 @@
     </control>
     <control type="button" id="9591">
       <left>1600</left><top>202</top><width>240</width><height>42</height>
-      <label>Atualizar biblioteca</label><font>NovaSmall</font>
+      <label>$LOCALIZE[31020]</label><font>NovaSmall</font>
       <textcolor>NovaFocus</textcolor><focusedcolor>NovaWhite</focusedcolor>
       <onclick>UpdateLibrary(music)</onclick><onleft>9520</onleft><ondown>9520</ondown>
     </control>
