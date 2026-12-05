@@ -253,7 +253,7 @@ repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="
       <info compressed="false">{BASE_URL}addons.xml</info>
       <checksum>{BASE_URL}addons.xml.md5</checksum>
       <datadir zip="true">{BASE_URL}</datadir>
-      <hashes>false</hashes>
+      <hashes>md5</hashes>
       <artdir>{BASE_URL}</artdir>
     </dir>
   </extension>
@@ -289,7 +289,7 @@ require(repository_dir.findtext("checksum") == f"{BASE_URL}addons.xml.md5",
         "Repository checksum URL does not point to the generated checksum")
 require(repository_dir.findtext("datadir") == BASE_URL,
         "Repository datadir does not match the package layout")
-require(repository_dir.findtext("hashes") == "false",
+require(repository_dir.findtext("hashes") == "md5",
         "Repository must disable conditional package hash checks for reliable downloads")
 for name in ("icon.png", "fanart.jpg"):
     shutil.copy2(ROOT / name, repository_folder / name)
