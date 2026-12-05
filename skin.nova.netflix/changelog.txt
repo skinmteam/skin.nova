@@ -1,14 +1,12 @@
+NOVA 0.4.4 / Repository 1.0.9
+- Reorganiza o repositório para o layout HTTP padrão do Kodi: addons.xml e checksum na raiz; ZIP da skin em /skin.nova.netflix/; assets em /skin.nova.netflix/ e /repository.nova/.
+- O ZIP de bootstrap repository.nova-1.0.9.zip permanece como o único ZIP visível na página inicial.
+- Corrige os IDs de janelas personalizadas para a faixa oficial 11100–11199, com os nomes custom11100.xml e custom11101.xml e navegação atualizada.
+- Corrige a declaração da resolução 1920x1080: aspect numérico 1.78, pasta 1080i e sem o atributo legado defaultresolution.
+- Reforça os testes para conferir catálogo, checksum, ZIPs, assets e caminhos publicados.
+
 NOVA 0.4.3 / Repository 1.0.8
-- Corrige o catálogo para publicar somente a skin (o ZIP bootstrap do repositório fica separado), para o Kodi apresentar a categoria de add-ons sem a entrada recursiva do próprio repositório.
-- Localiza todos os rótulos visíveis com strings Kodi em inglês e português do Brasil.
-- Inclui o texto integral da licença GPL-2.0-or-later exigida pelas regras de distribuição de skins.
-- Reforça os testes de integridade do ícone opaco, fanart, licença, IDs e nomes de janelas personalizados.
-- Reduz a dependência xbmc.gui para o ABI compatível com Kodi Krypton (5.12.0), mantendo a compatibilidade com Leia e versões posteriores.
-- Adiciona validação oficial do Kodi Krypton no pipeline, além das versões já verificadas.
-- Corrige as janelas personalizadas para os IDs oficialmente reservados pelo Kodi (1100 e 1101) e os nomes custom1100.xml/custom1101.xml; atualiza todos os atalhos e o retorno de navegação.
-- Reforça a verificação do pacote e do catálogo para exigir IDs customizados dentro da faixa 1100–1199 e arquivos customN.xml correspondentes.
-- Ajusta o repositório para evitar negociação de hash HTTP por cabeçalho em hospedagem estática GitHub Pages, mantendo ZIPs e sidecars de checksum.
-- Atualiza skin e bootstrap do repositório para que o Kodi reconheça a publicação nova e descarte o catálogo antigo após atualização.
+- Localiza os rótulos visíveis e atualiza as verificações de integridade.
 
 NOVA 0.4.2 / Repository 1.0.7
-- Atualiza a verificação do pacote e o conteúdo do catálogo.
+- Corrige os metadados iniciais de resolução da skin.
