@@ -329,7 +329,7 @@ repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="
     <dir>
       <info compressed="false">{BASE_URL}addons.xml</info>
       <checksum>{BASE_URL}addons.xml.md5</checksum>
-      <datadir>{BASE_URL}</datadir>
+      <datadir zip="true">{BASE_URL}</datadir>
       <hashes>sha256</hashes>
     </dir>
   </extension>
@@ -365,6 +365,8 @@ require(repository_dir.findtext("checksum") == f"{BASE_URL}addons.xml.md5",
         "Repository checksum URL does not point to the generated checksum")
 require(repository_dir.findtext("datadir") == BASE_URL,
         "Repository datadir must point to the HTTP root containing add-on ID folders")
+require(repository_dir.find("datadir").attrib.get("zip") == "true",
+        "Repository must declare ZIP package delivery for Kodi Jarvis compatibility")
 require(repository_dir.findtext("hashes") == "sha256",
         "Repository must use supported SHA-256 package hashes with static sidecars")
 for name in ("icon.png", "fanart.jpg"):
