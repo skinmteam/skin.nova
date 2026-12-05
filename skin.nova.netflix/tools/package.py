@@ -201,9 +201,23 @@ includes_window = (ROOT / "1080i/Includes.xml").read_text(encoding="utf-8")
 require('<control type="button" id="9005">' in includes_window
         and "ActivateWindow(profiles)" in includes_window,
         "NOVA top bar must provide a working profile navigation target")
+includes_root = ET.fromstring(includes_window)
+header_control_ids = {node.attrib.get("id") for node in includes_root.findall(".//control")}
+require({"9000", "9001", "9002", "9003", "9004", "9005"} <= header_control_ids,
+        "NOVA header is missing one or more focusable navigation controls")
+category_root = ET.fromstring(category_window)
+category_default = category_root.findtext("defaultcontrol")
+category_control_ids = {node.attrib.get("id") for node in category_root.findall(".//control")}
+require(category_default in category_control_ids,
+        f"Category manager default focus {category_default!r} does not exist")
 settings_window = (ROOT / "1080i/custom1111.xml").read_text(encoding="utf-8")
 require('<window id="1111">' in settings_window,
         "NOVA appearance window must be custom1111.xml with window ID 1111")
+settings_root = ET.fromstring(settings_window)
+settings_default = settings_root.findtext("defaultcontrol")
+settings_control_ids = {node.attrib.get("id") for node in settings_root.findall(".//control")}
+require(settings_default in settings_control_ids,
+        f"Appearance window default focus {settings_default!r} does not exist")
 video_window = (ROOT / "1080i/MyVideoNav.xml").read_text(encoding="utf-8")
 require('<window id="videos">' in video_window and "<content" in video_window,
         "Kodi videos navigation window is missing its standard definition")
