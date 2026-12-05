@@ -12,13 +12,17 @@ O único ZIP que aparece na página principal é o instalador do repositório:
 2. Informe `https://skinmteam.github.io/skin.nova/` e dê o nome `NOVA`.
 3. Abra **Add-ons → Instalar de um arquivo ZIP → NOVA**.
 4. Instale `repository.nova-1.0.7.zip`.
-5. Depois abra **Add-ons → Instalar do repositório → NOVA Repository → Aparência → NOVA Netflix-style 0.4.1**.
+5. Abra **Add-ons → Instalar do repositório → NOVA Repository → Olhar e sentir → NOVA Netflix-style 0.4.2**.
 6. A skin é instalada e atualizada pelo catálogo interno do repositório. Não instale um segundo ZIP da skin pela página principal.
 7. Para atualizar o catálogo depois de uma publicação, abra **Add-ons → Meus add-ons → Repositórios de add-ons → NOVA Repository**, abra o menu de contexto e selecione **Verificar atualizações**.
 
 ## Home
 
 O cabeçalho tem NOVA, Home, Filmes, Séries, Categorias, busca e a foto do perfil ativo do Kodi. A área de destaque usa a arte, o logo, o título, a data de estreia, o gênero, a sinopse e a avaliação do item em foco. As fileiras mostram o conteúdo que já existe na biblioteca Kodi.
+
+## Janelas e navegação Kodi
+
+A skin usa as janelas padrão do Kodi para Home, vídeos, música, configurações, tela de reprodução e OSD. As janelas personalizadas de categorias e aparência seguem o padrão `custom1110.xml` e `custom1111.xml`, com IDs próprios na faixa reservada para janelas adicionais.
 
 ## TMDb
 
@@ -44,14 +48,14 @@ O nome e o caminho ficam guardados nos ajustes da skin do Kodi. O botão **Limpa
 ## Fontes e cores
 
 Em **Configurações do Kodi → Interface → Skin**:
-- Fontes: NOVA Roboto, NOVA Arial ou NOVA Grande.
+- Fontes: NOVA Roboto, NOVA Arial ou NOVA Grande. Todos os conjuntos incluem a fonte obrigatória `font13` exigida pelo Kodi.
 - Cores: Vermelho, Azul, Roxo, Verde ou Dourado.
 
 A Roboto Thin é incluída com a licença Apache 2.0 em `fonts/roboto_license.txt`. Arial usa o recurso de fonte já fornecido pelo Kodi.
 
 ## Atualizações e validação
 
-Cada atualização enviada para `skin.nova.netflix/` aciona o GitHub Actions. O processo gera os arquivos gráficos, cria o ZIP da skin no datadir do repositório, atualiza `addons.xml` e seu MD5, valida os ZIPs/XML e publica GitHub Pages. O ZIP direto da skin não é exposto na raiz.
+Cada atualização enviada para `skin.nova.netflix/` aciona o GitHub Actions. O processo gera os arquivos gráficos, cria o ZIP da skin no datadir do repositório, atualiza `addons.xml` e seu MD5, valida a estrutura das janelas, as fontes, os ZIPs/XML e publica GitHub Pages. O ZIP direto da skin não é exposto na raiz.
 
 O pipeline usa o verificador oficial de add-ons do Kodi nas linhas Leia, Matrix, Nexus, Omega, Piers e Q. Esses testes validam manifesto e pacote, mas não substituem a execução visual no aparelho.
 
