@@ -22,7 +22,7 @@ O cabeçalho tem NOVA, Home, Filmes, Séries, Categorias, busca e a foto do perf
 
 ## Janelas e navegação Kodi
 
-A skin usa as janelas padrão do Kodi para Home, vídeos, música, configurações, tela de reprodução e OSD. As janelas personalizadas de categorias e aparência seguem o padrão `custom1110.xml` e `custom1111.xml`, com IDs próprios na faixa reservada para janelas adicionais.
+A skin usa as janelas padrão do Kodi para Home, vídeos, música, configurações, tela de reprodução e OSD. As janelas personalizadas de categorias e aparência seguem o padrão `custom11100.xml` e `custom11101.xml`, com IDs próprios na faixa 11100–11199 reservada para janelas adicionais nas versões atuais do Kodi.
 
 ## TMDb
 
