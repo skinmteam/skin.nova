@@ -16,13 +16,24 @@ O único ZIP que aparece na página principal é o instalador do repositório:
 6. A skin é listada pelo catálogo https://skinmteam.github.io/skin.nova/addons.xml. O ZIP fica em /skin.nova.netflix/ e não aparece como segundo ZIP na página principal.
 7. Para atualizar o catálogo depois de uma publicação, abra **Add-ons → Meus add-ons → Repositórios de add-ons → NOVA Repository**, abra o menu de contexto e selecione **Verificar atualizações**.
 
-### Se o repositório aparecer vazio (somente “..”)
+### Diagnóstico quando o repositório mostra apenas “..”
 
-1. Volte ao navegador de add-ons e abra **Meus add-ons → Repositórios de add-ons → NOVA Repository**.
-2. Desative o repositório, feche o Kodi e abra novamente.
-3. Reative o NOVA Repository e escolha **Verificar atualizações**.
-4. Se continuar vazio, reinstale o instalador atualizado **repository.nova-1.0.9.zip** da origem NOVA. O catálogo foi ajustado para listar somente a skin instalada, sem a entrada do próprio repositório.
-5. No Android, se o Kodi mantiver a lista antiga, limpe apenas os caches temporários do Kodi (não apague a pasta addons nem os dados da biblioteca) e reinicie o aplicativo.
+A publicação usa estes caminhos públicos:
+- Catálogo: https://skinmteam.github.io/skin.nova/addons.xml
+- Verificação do catálogo: https://skinmteam.github.io/skin.nova/addons.xml.md5
+- Pacote da skin: https://skinmteam.github.io/skin.nova/skin.nova.netflix/skin.nova.netflix-0.4.4.zip
+- Instalador do repositório: https://skinmteam.github.io/skin.nova/repository.nova-1.0.9.zip
+
+O addons.xml deve abrir como XML e conter exatamente um item com ID skin.nova.netflix, versão 0.4.4 e extensão xbmc.gui.skin. O arquivo .md5 deve conter o checksum do catálogo.
+
+Para substituir o endereço antigo que estava gravado dentro do repositório:
+1. No Kodi, abra **Add-ons → Meus add-ons → Repositórios de add-ons → NOVA Repository** e escolha **Desinstalar**.
+2. Feche e reabra o Kodi.
+3. Em **Gestor de arquivos**, mantenha a origem https://skinmteam.github.io/skin.nova/.
+4. Use **Instalar de um arquivo ZIP → NOVA → repository.nova-1.0.9.zip**.
+5. Abra **Instalar do repositório → NOVA Repository → Olhar e sentir → Skin**.
+
+Não apague a pasta geral de add-ons nem a biblioteca de filmes. Se mesmo reinstalando o repositório o catálogo continuar vazio, o próximo diagnóstico é conferir a versão exata do Kodi em **Informações do sistema → Resumo** e o erro do repositório em kodi.log; não é seguro atribuir esse caso a cache sem olhar o log.
 
 ## Home
 
