@@ -197,6 +197,10 @@ category_window = (ROOT / "1080i/custom1110.xml").read_text(encoding="utf-8")
 for required in ("<window id=\"1110\">", "Skin.SetString(NovaCategory1Name)", "Skin.SetPath(NovaCategory1Path)",
                  "Skin.Reset(NovaCategory6Name)", "Skin.Reset(NovaCategory6Path)"):
     require(required in category_window, f"Custom category manager is missing: {required}")
+includes_window = (ROOT / "1080i/Includes.xml").read_text(encoding="utf-8")
+require('<control type="button" id="9005">' in includes_window
+        and "ActivateWindow(profiles)" in includes_window,
+        "NOVA top bar must provide a working profile navigation target")
 settings_window = (ROOT / "1080i/custom1111.xml").read_text(encoding="utf-8")
 require('<window id="1111">' in settings_window,
         "NOVA appearance window must be custom1111.xml with window ID 1111")
