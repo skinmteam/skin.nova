@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="skin.nova.netflix" name="Nova Netflix-style" version="0.2.1" provider-name="skinmteam">
-  <requires><import addon="xbmc.gui" version="5.15.0"/></requires>
+<addon id="skin.nova.netflix" name="Nova Netflix-style" version="0.2.2" provider-name="skinmteam">
+  <requires>
+    <import addon="xbmc.gui" version="5.15.0"/>
+  </requires>
   <extension point="xbmc.gui.skin" defaultresolution="1080i" default="Home.xml" effectslowdown="1"/>
   <extension point="xbmc.addon.metadata">
     <summary lang="pt_BR">Skin cinematográfica original para Kodi</summary>
@@ -8,6 +10,10 @@
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
     <website>https://github.com/skinmteam/skin.nova/tree/main/skin.nova.netflix</website>
-    <assets><icon>icon.png</icon><fanart>fanart.jpg</fanart></assets>
+    <source>https://github.com/skinmteam/skin.nova</source>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
   </extension>
 </addon>
