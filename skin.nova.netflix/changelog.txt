@@ -1,15 +1,16 @@
-NOVA 0.4.1 / Repository 1.0.7
-- Reforça a compatibilidade do catálogo: o manifesto NOVA Repository passa a incluir summary e description em inglês (en_GB), além das traduções pt_BR.
-- Declara hashes=false para evitar que uma verificação condicional de cache impeça a transferência dos pacotes publicados no GitHub Pages.
-- Valida automaticamente os metadados en_GB tanto da skin quanto do complemento de repositório.
-- Confirma que addons.xml contém a skin com a extensão xbmc.gui.skin e a resolução padrão 1920x1080.
-- Confirma que os URLs info, checksum e datadir do repositório correspondem aos caminhos publicados.
-- Atualiza o instalador do repositório para 1.0.7; o ZIP da skin permanece em 0.4.1.
+NOVA 0.4.2 / Repository 1.0.7
+- Corrige os conjuntos de fontes: todos agora incluem a fonte obrigatória font13 definida na documentação oficial do Kodi.
+- Renomeia as janelas personalizadas para custom1110.xml e custom1111.xml, mantendo seus IDs 1110 e 1111 na faixa reservada do Kodi.
+- Implementa as janelas padrão MyVideoNav.xml e MyMusicNav.xml para que as telas de navegação de vídeos e música sejam carregadas pelo Kodi.
+- Remove telas órfãs com nomes não reconhecidos como janelas padrão (Movies.xml, TVShows.xml, Music.xml) e substitui a navegação de vídeos por uma tela única que respeita o caminho aberto.
+- Corrige a ação de perfil no cabeçalho e direciona para a janela de perfis do Kodi.
+- Reforça os testes para exigir font13 em cada conjunto e validar os nomes das janelas antes da criação do pacote.
+- Mantém o repositório 1.0.7 com metadados en_GB, hashes=false e validação de feed e URLs.
 
 NOVA 0.4.1
 - Corrige o manifesto para declarar a resolução padrão 1920x1080, proporção 16:9 e pasta 1080i no ponto xbmc.gui.skin, conforme o formato oficial do Kodi.
 - Acrescenta resumo e descrição em inglês como idioma de fallback, mantendo os textos em português do Brasil.
-- Atualiza o pacote da skin para 0.4.1.
+- Atualiza o pacote do repositório para 1.0.7 e reforça a validação do catálogo.
 
 NOVA 0.4.0
 - Recria a Home com navegação superior: Home, Filmes, Séries e Categorias.
