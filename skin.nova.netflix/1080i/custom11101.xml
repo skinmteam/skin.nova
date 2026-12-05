@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window id="11101">
+  <defaultcontrol>9800</defaultcontrol>
+  <backgroundcolor>NovaBackground</backgroundcolor>
+  <controls>
+    <include>NovaPageBackground</include>
+    <include>NovaTopBar</include>
+    <control type="label"><left>78</left><top>132</top><width>1400</width><height>76</height><label>Aparência da NOVA</label><font>NovaHero</font><textcolor>NovaWhite</textcolor></control>
+    <control type="label"><left>82</left><top>218</top><width>1480</width><height>46</height><label>Fontes, tamanho das letras e cores são escolhidos nos ajustes nativos do Kodi.</label><font>NovaInfo</font><textcolor>NovaMuted</textcolor></control>
+    <control type="button" id="9800"><left>82</left><top>320</top><width>510</width><height>72</height><label>Escolher fonte e tamanho</label><font>NovaMenu</font><onclick>ActivateWindow(interfacesettings)</onclick><texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus></control>
+    <control type="button" id="9801"><left>82</left><top>412</top><width>510</width><height>72</height><label>Escolher tema de cores</label><font>NovaMenu</font><onclick>ActivateWindow(interfacesettings)</onclick><texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus></control>
+    <control type="label"><left>82</left><top>550</top><width>1450</width><height>64</height><label>Fontes: NOVA Roboto, NOVA Arial e NOVA Grande.</label><font>NovaInfo</font><textcolor>NovaWhite</textcolor></control>
+    <control type="label"><left>82</left><top>622</top><width>1450</width><height>64</height><label>Cores: Vermelho, Azul, Roxo, Verde e Dourado.</label><font>NovaInfo</font><textcolor>NovaWhite</textcolor></control>
+    <control type="label"><left>82</left><top>705</top><width>1450</width><height>90</height><label>No Kodi, abra Configurações → Interface → Skin e escolha Fontes ou Cores. As escolhas ficam salvas para a próxima inicialização.</label><font>NovaInfo</font><textcolor>NovaMuted</textcolor><wrapmultiline>true</wrapmultiline></control>
+    <control type="button" id="9802"><left>82</left><top>850</top><width>300</width><height>66</height><label>Voltar</label><font>NovaMenu</font><onclick>ActivateWindow(1110)</onclick><texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus></control>
+  </controls>
+</window>
