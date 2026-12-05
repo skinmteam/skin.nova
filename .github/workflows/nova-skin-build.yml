@@ -36,6 +36,8 @@ jobs:
           unzip -q "site/skin.nova.netflix/repository.nova/skin.nova.netflix/skin.nova.netflix-${SKIN_VERSION}.zip" -d .kodi-check/skin
           cp site/skin.nova.netflix/repository.nova/repository.nova/addon.xml .kodi-check/repository.nova/
           cp skin.nova.netflix/icon.png skin.nova.netflix/fanart.jpg .kodi-check/repository.nova/
+      - name: Check Kodi Krypton schema
+        run: python skin.nova.netflix/tools/run_kodi_addon_checker.py --branch krypton --skip-dependency-checks .kodi-check/skin/skin.nova.netflix .kodi-check/repository.nova
       - name: Check Kodi Leia schema
         run: python skin.nova.netflix/tools/run_kodi_addon_checker.py --branch leia --skip-dependency-checks .kodi-check/skin/skin.nova.netflix .kodi-check/repository.nova
       - name: Check Kodi Matrix schema
