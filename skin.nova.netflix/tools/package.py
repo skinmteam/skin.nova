@@ -330,7 +330,7 @@ repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="
       <info compressed="false">{BASE_URL}addons.xml</info>
       <checksum>{BASE_URL}addons.xml.md5</checksum>
       <datadir zip="true">{BASE_URL}</datadir>
-      <hashes>sha256</hashes>
+      <hashes>true</hashes>
     </dir>
   </extension>
   <extension point="xbmc.addon.metadata">
@@ -367,8 +367,8 @@ require(repository_dir.findtext("datadir") == BASE_URL,
         "Repository datadir must point to the HTTP root containing add-on ID folders")
 require(repository_dir.find("datadir").attrib.get("zip") == "true",
         "Repository must declare ZIP package delivery for Kodi Jarvis compatibility")
-require(repository_dir.findtext("hashes") == "sha256",
-        "Repository must use supported SHA-256 package hashes with static sidecars")
+require(repository_dir.findtext("hashes") == "true",
+        "Repository must use the legacy-compatible MD5 package checksum mode")
 for name in ("icon.png", "fanart.jpg"):
     shutil.copy2(ROOT / name, repository_folder / name)
 
