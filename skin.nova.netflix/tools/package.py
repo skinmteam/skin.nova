@@ -158,8 +158,8 @@ require(metadata_extension.find("summary[@lang='en_GB']") is not None,
 require(metadata_extension.find("description[@lang='en_GB']") is not None,
         "Skin must include an en_GB description")
 gui_import = skin_manifest.find("requires/import[@addon='xbmc.gui']")
-require(gui_import is not None and gui_import.attrib.get("version") == "5.10.0",
-        "NOVA must declare the validated Kodi Jarvis+ xbmc.gui ABI")
+require(gui_import is not None and gui_import.attrib.get("version") == "5.12.0",
+        "NOVA must declare the validated Kodi Krypton+ xbmc.gui ABI")
 require((ROOT / "language/resource.language.en_gb/strings.po").is_file(),
         "Required en_GB language strings are missing")
 require((ROOT / "language/resource.language.pt_br/strings.po").is_file(),
@@ -329,8 +329,8 @@ repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="
     <dir>
       <info compressed="false">{BASE_URL}addons.xml</info>
       <checksum>{BASE_URL}addons.xml.md5</checksum>
-      <datadir zip="true">{BASE_URL}</datadir>
-      <hashes>true</hashes>
+      <datadir>{BASE_URL}</datadir>
+      <hashes>sha256</hashes>
     </dir>
   </extension>
   <extension point="xbmc.addon.metadata">
@@ -366,9 +366,9 @@ require(repository_dir.findtext("checksum") == f"{BASE_URL}addons.xml.md5",
 require(repository_dir.findtext("datadir") == BASE_URL,
         "Repository datadir must point to the HTTP root containing add-on ID folders")
 require(repository_dir.find("datadir").attrib.get("zip") == "true",
-        "Repository must declare ZIP package delivery for Kodi Jarvis compatibility")
-require(repository_dir.findtext("hashes") == "true",
-        "Repository must use the legacy-compatible MD5 package checksum mode")
+        "Repository must declare ZIP package delivery for current Kodi-compatible SHA-256 package verification")
+require(repository_dir.findtext("hashes") == "sha256",
+        "Repository must use supported SHA-256 package hashes with static sidecars")
 for name in ("icon.png", "fanart.jpg"):
     shutil.copy2(ROOT / name, repository_folder / name)
 
