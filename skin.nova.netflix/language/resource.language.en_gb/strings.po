@@ -1,0 +1,22 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Nova Netflix-style\n"
+"Language: en_GB\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#31000"
+msgid "Home"
+msgstr "Home"
+
+msgctxt "#31001"
+msgid "Movies"
+msgstr "Movies"
+
+msgctxt "#31002"
+msgid "TV Shows"
+msgstr "TV Shows"
+
+msgctxt "#31003"
+msgid "Continue Watching"
+msgstr "Continue Watching"
