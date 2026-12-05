@@ -9,57 +9,76 @@ version = ET.parse(root / "addon.xml").getroot().attrib["version"]
 skin_zip = site / "downloads" / f"skin.nova.netflix-{version}.zip"
 skin_zip.parent.mkdir(parents=True, exist_ok=True)
 
-# Archive with the Kodi addon folder at the ZIP root.
+# Kodi skin package: ZIP root contains the skin.nova.netflix addon folder.
 with zipfile.ZipFile(skin_zip, "w", zipfile.ZIP_DEFLATED) as archive:
     for file in root.rglob("*"):
         if file.is_file() and file.name != "README.md":
             archive.write(file, file.relative_to(root.parent))
-shutil.copy2(skin_zip, repo / skin_zip.name)
+
+# Kodi's repository datadir expects: datadir/addon.id/addon.id-version.zip
+skin_data = repo / "skin.nova.netflix"
+skin_data.mkdir(parents=True, exist_ok=True)
+shutil.copy2(skin_zip, skin_data / skin_zip.name)
+shutil.copy2(root / "icon.png", skin_data / "icon.png")
+shutil.copy2(root / "fanart.jpg", skin_data / "fanart.jpg")
 
 base = "https://skinmteam.github.io/skin.nova/skin.nova.netflix/repository.nova/"
-repo_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<addon id="repository.nova" name="Nova Repository" version="1.0.0" provider-name="skinmteam">
+
+# Repository addon itself, version bumped so Kodi can replace the old broken schema.
+repository_version = "1.0.1"
+repository_addon = f"""<?xml version="1.0" encoding="UTF-8"?>
+<addon id="repository.nova" name="Nova Repository" version="{repository_version}" provider-name="skinmteam">
+  <requires><import addon="xbmc.addon" version="12.0.0"/></requires>
   <extension point="xbmc.addon.repository">
-    <info>{base}addons.xml</info>
-    <checksum>{base}addons.xml.md5</checksum>
-    <datadir zip="true">{base}</datadir>
+    <dir>
+      <info compressed="false">{base}addons.xml</info>
+      <checksum>{base}addons.xml.md5</checksum>
+      <datadir zip="true">{base}</datadir>
+      <artdir>{base}</artdir>
+      <hashes>false</hashes>
+    </dir>
   </extension>
   <extension point="xbmc.addon.metadata">
-    <summary>Nova Kodi Repository</summary><description>Nova Skin repository</description>
-    <platform>all</platform><license>GPL-2.0-or-later</license>
+    <summary lang="pt_BR">Repositório Nova para Kodi</summary>
+    <description lang="pt_BR">Distribui a skin Nova para Kodi.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <assets><icon>icon.png</icon><fanart>fanart.jpg</fanart></assets>
   </extension>
 </addon>
 """
-folder = repo / "repository.nova"
-folder.mkdir(exist_ok=True)
-(folder / "addon.xml").write_text(repo_xml, encoding="utf-8")
-with zipfile.ZipFile(repo / "repository.nova-1.0.0.zip", "w", zipfile.ZIP_DEFLATED) as archive:
-    archive.write(folder / "addon.xml", "repository.nova/addon.xml")
+repository_folder = repo / "repository.nova"
+repository_folder.mkdir(exist_ok=True)
+(repository_folder / "addon.xml").write_text(repository_addon, encoding="utf-8")
+shutil.copy2(root / "icon.png", repository_folder / "icon.png")
+shutil.copy2(root / "fanart.jpg", repository_folder / "fanart.jpg")
 
-addons = f"""<?xml version="1.0" encoding="UTF-8"?>
-<addons><addon id="skin.nova.netflix" name="Nova Netflix-style" version="{version}" provider-name="skinmteam">
-<requires><import addon="xbmc.gui" version="5.15.0"/></requires>
-<extension point="xbmc.gui.skin" defaultresolution="1080i" default="Home.xml"/>
-<extension point="xbmc.addon.metadata"><summary>Nova Kodi Skin</summary>
-<description>Original Portuguese streaming interface</description><platform>all</platform>
-<license>GPL-2.0-or-later</license></extension>
-<source>{base}skin.nova.netflix-{version}.zip</source></addon></addons>
-"""
-(repo / "addons.xml").write_text(addons, encoding="utf-8")
-(repo / "addons.xml.md5").write_text(hashlib.md5((repo / "addons.xml").read_bytes()).hexdigest(), encoding="ascii")
+repository_zip = repo / f"repository.nova-{repository_version}.zip"
+with zipfile.ZipFile(repository_zip, "w", zipfile.ZIP_DEFLATED) as archive:
+    for file in repository_folder.iterdir():
+        if file.is_file():
+            archive.write(file, Path("repository.nova") / file.name)
+
+# Feed entry mirrors the addon's own addon.xml and advertises both assets.
+skin_addon = ET.parse(root / "addon.xml").getroot()
+skin_addon.find("extension[@point='xbmc.addon.metadata']/assets")
+addons = ET.Element("addons")
+addons.append(skin_addon)
+addons_path = repo / "addons.xml"
+ET.ElementTree(addons).write(addons_path, encoding="utf-8", xml_declaration=True)
+(repo / "addons.xml.md5").write_text(
+    hashlib.md5(addons_path.read_bytes()).hexdigest(), encoding="ascii"
+)
 (repo / "index.html").write_text(
-    '<h1>Nova Kodi Repository</h1><a href="repository.nova-1.0.0.zip">Kodi Repository ZIP</a>',
+    '<h1>Nova Kodi Repository</h1>'
+    f'<a href="repository.nova-{repository_version}.zip">repository.nova-{repository_version}.zip</a>',
     encoding="utf-8"
 )
 
-(site / "skin.nova.netflix").mkdir(exist_ok=True)
-for filename in ("icon.png", "fanart.jpg"):
-    shutil.copy2(root / filename, site / "skin.nova.netflix" / filename)
-
-# Match the simple Kodi repository directory page: heading and archive filenames only.
+# Preserve the requested minimal root page: title and only two ZIP files.
 (site / "index.html").write_text(
     '<h1>Nova Kodi Repository</h1>'
-    '<a href="skin.nova.netflix/repository.nova/repository.nova-1.0.0.zip">repository.nova-1.0.0.zip</a><br>'
+    f'<a href="skin.nova.netflix/repository.nova/repository.nova-{repository_version}.zip">repository.nova-{repository_version}.zip</a><br>'
     f'<a href="downloads/skin.nova.netflix-{version}.zip">skin.nova.netflix-{version}.zip</a>',
     encoding="utf-8"
 )
