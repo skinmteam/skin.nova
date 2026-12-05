@@ -1,3 +1,9 @@
+NOVA 0.4.1
+- Corrige o manifesto para declarar a resolução padrão 1920x1080, proporção 16:9 e pasta 1080i no ponto xbmc.gui.skin, conforme o formato oficial do Kodi.
+- Acrescenta resumo e descrição em inglês como idioma de fallback, mantendo os textos em português do Brasil.
+- Atualiza o pacote da skin para 0.4.1 e o instalador do repositório para 1.0.6.
+- Reforça a validação automática para impedir que uma skin sem resolução declarada seja publicada.
+
 NOVA 0.4.0
 - Recria a Home com navegação superior: Home, Filmes, Séries e Categorias.
 - Adiciona busca nativa e foto do perfil Kodi no canto superior direito.
@@ -7,7 +13,7 @@ NOVA 0.4.0
 - Adiciona páginas de Filmes, Séries e gerenciamento de categorias com cabeçalho compartilhado.
 - Atualiza opções de fontes: NOVA Roboto, NOVA Arial e NOVA Grande.
 - Atualiza temas de cores: Vermelho, Azul, Roxo, Verde e Dourado.
-- Mantém um único ZIP visível na raiz: repository.nova-1.0.5.zip. O ZIP da skin fica no catálogo do repositório.
+- Mantém um único ZIP visível na raiz: repository.nova-1.0.6.zip. O ZIP da skin fica no catálogo do repositório.
 - Integra a biblioteca Kodi com o TMDb por meio dos scrapers oficiais configurados pelo usuário.
 
 NOVA 0.3.0
