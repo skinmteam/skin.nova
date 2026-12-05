@@ -70,6 +70,7 @@ def verify_addon_zip(package: Path, addon_id: str, version: str) -> None:
                 f"{addon_id}/1080i/MyVideoNav.xml",
                 f"{addon_id}/1080i/MyMusicNav.xml",
                 f"{addon_id}/1080i/Font.xml",
+                f"{addon_id}/LICENSE.txt",
                 f"{addon_id}/fonts/Roboto-Thin.ttf",
                 f"{addon_id}/media/profile.png",
                 f"{addon_id}/media/chip.png",
@@ -101,6 +102,17 @@ for artwork in (ROOT / "icon.png", ROOT / "fanart.jpg"):
 with Image.open(ROOT / "icon.png") as icon:
     require(icon.size in ((256, 256), (512, 512)),
             f"Kodi icon must be 256x256 or 512x512, got {icon.size}")
+    require(icon.mode in ("RGB", "RGBA"),
+            f"Kodi icon must be RGB/RGBA PNG, got {icon.mode}")
+    if icon.mode == "RGBA":
+        require(icon.getchannel("A").getextrema() == (255, 255),
+                "Kodi add-on icon must have a fully opaque background")
+with Image.open(ROOT / "fanart.jpg") as fanart:
+    require(fanart.format == "JPEG"
+            and fanart.size in ((1280, 720), (1920, 1080), (3840, 2160)),
+            f"Kodi fanart must be a supported 16:9 JPEG, got {fanart.format} {fanart.size}")
+require((ROOT / "LICENSE.txt").is_file(),
+        "Kodi skin package must include the full LICENSE.txt")
 
 skin_manifest = ET.parse(ROOT / "addon.xml").getroot()
 require(skin_manifest.attrib.get("id") == ADDON_ID, "Unexpected skin add-on ID")
@@ -132,8 +144,8 @@ require(metadata_extension.find("summary[@lang='en_GB']") is not None,
 require(metadata_extension.find("description[@lang='en_GB']") is not None,
         "Skin must include an en_GB description")
 gui_import = skin_manifest.find("requires/import[@addon='xbmc.gui']")
-require(gui_import is not None and gui_import.attrib.get("version") == "5.14.0",
-        "NOVA must keep the validated Kodi Leia+ xbmc.gui ABI")
+require(gui_import is not None and gui_import.attrib.get("version") == "5.12.0",
+        "NOVA must declare the validated Kodi Krypton+ xbmc.gui ABI")
 require((ROOT / "language/resource.language.en_gb/strings.po").is_file(),
         "Required en_GB language strings are missing")
 require((ROOT / "language/resource.language.pt_br/strings.po").is_file(),
@@ -224,9 +236,23 @@ require('<window id="videos">' in video_window and "<content" in video_window,
 music_window = (ROOT / "1080i/MyMusicNav.xml").read_text(encoding="utf-8")
 require('<window id="music">' in music_window and "<content" in music_window,
         "Kodi music navigation window is missing its standard definition")
-for obsolete_window in ("CustomCategories.xml", "NovaSettings.xml", "Movies.xml", "TVShows.xml", "Music.xml", "custom1110.xml", "custom1111.xml"):
+for obsolete_window in (
+    "CustomCategories.xml", "NovaSettings.xml", "Movies.xml", "TVShows.xml",
+    "Music.xml", "custom1110.xml", "custom1111.xml",
+    "custom11100.xml", "custom11101.xml",
+):
     require(not (ROOT / "1080i" / obsolete_window).exists(),
             f"Obsolete, non-standard window file remains: {obsolete_window}")
+for custom_window in sorted((ROOT / "1080i").glob("custom*.xml")):
+    match = re.fullmatch(r"custom(\\d{4})\\.xml", custom_window.name)
+    require(match is not None,
+            f"Custom Kodi window must use customNNNN.xml naming: {custom_window.name}")
+    window_id = int(match.group(1))
+    require(1100 <= window_id <= 1199,
+            f"Custom Kodi window ID must be in reserved 1100–1199 range: {window_id}")
+    custom_root = ET.parse(custom_window).getroot()
+    require(custom_root.attrib.get("id") == str(window_id),
+            f"Custom window filename and XML id do not match: {custom_window.name}")
 
 # Build the skin's real installable ZIP in a private work folder.
 skin_zip_name = f"{ADDON_ID}-{skin_version}.zip"
