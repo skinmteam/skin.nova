@@ -27,6 +27,18 @@ for asset in (ROOT / "icon.png", ROOT / "fanart.jpg"):
 skin_manifest = ET.parse(ROOT / "addon.xml").getroot()
 if skin_manifest.attrib.get("id") != ADDON_ID:
     raise SystemExit(f"Unexpected skin add-on ID: {skin_manifest.attrib.get('id')}")
+skin_extension = skin_manifest.find("extension[@point='xbmc.gui.skin']")
+if skin_extension is None:
+    raise SystemExit("Skin manifest is missing xbmc.gui.skin")
+if "default" in skin_extension.attrib:
+    raise SystemExit("Kodi skin extension does not accept the 'default' attribute")
+if skin_extension.attrib.get("defaultresolution") != "1080i":
+    raise SystemExit("Skin must use its actual 1080i resolution folder")
+if not (ROOT / "language/resource.language.en_gb/strings.po").is_file():
+    raise SystemExit("Kodi skin must include the default en_GB language strings")
+with Image.open(ROOT / "icon.png") as icon:
+    if icon.size not in ((256, 256), (512, 512)):
+        raise SystemExit(f"Kodi add-on icon must be 256x256 or 512x512, got {icon.size}")
 SKIN_VERSION = skin_manifest.attrib["version"]
 
 def md5(path: Path) -> str:
