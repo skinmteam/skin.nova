@@ -56,10 +56,10 @@ addons = f"""<?xml version="1.0" encoding="UTF-8"?>
 for filename in ("icon.png", "fanart.jpg"):
     shutil.copy2(root / filename, site / "skin.nova.netflix" / filename)
 
-# Keep the landing page intentionally plain: title and only the two ZIP links.
+# Match the simple Kodi repository directory page: heading and archive filenames only.
 (site / "index.html").write_text(
-    f'<h1>Nova Netflix-style Kodi Skin</h1>'
-    f'<a href="skin.nova.netflix/repository.nova/repository.nova-1.0.0.zip">Kodi Repository ZIP</a><br>'
-    f'<a href="downloads/skin.nova.netflix-{version}.zip">Skin ZIP</a>',
+    '<h1>Nova Kodi Repository</h1>'
+    '<a href="skin.nova.netflix/repository.nova/repository.nova-1.0.0.zip">repository.nova-1.0.0.zip</a><br>'
+    f'<a href="downloads/skin.nova.netflix-{version}.zip">skin.nova.netflix-{version}.zip</a>',
     encoding="utf-8"
 )
