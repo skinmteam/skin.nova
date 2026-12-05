@@ -151,6 +151,28 @@ require((ROOT / "language/resource.language.en_gb/strings.po").is_file(),
 require((ROOT / "language/resource.language.pt_br/strings.po").is_file(),
         "Required pt_BR language strings are missing")
 
+# Every visible static label must use Kodi's localization system and exist
+# in both shipped language catalogs.
+localized_ids = set()
+for xml_file in (ROOT / "1080i").glob("*.xml"):
+    xml_text = xml_file.read_text(encoding="utf-8")
+    localized_ids.update(re.findall(r"\\$LOCALIZE\\[(\\d+)\\]", xml_text))
+    xml_root = ET.parse(xml_file).getroot()
+    for label in xml_root.findall(".//label"):
+        value = (label.text or "").strip()
+        require(not value or "$" in value or value.startswith("!"),
+                f"Unlocalized hard-coded label in {xml_file.name}: {value}")
+for language_path in (
+    ROOT / "language/resource.language.en_gb/strings.po",
+    ROOT / "language/resource.language.pt_br/strings.po",
+):
+    po_text = language_path.read_text(encoding="utf-8")
+    available_ids = set(re.findall(r'msgctxt "#(\\d+)"', po_text))
+    require(localized_ids <= available_ids,
+            f"{language_path.parent.name} is missing localized IDs: {sorted(localized_ids - available_ids)}")
+    require(len(available_ids) == len(re.findall(r'msgctxt "#(\\d+)"', po_text)),
+            f"Duplicate localization IDs in {language_path.parent.name}")
+
 # Check the font registry and that every bundled font exists.
 font_xml_path = ROOT / "1080i/Font.xml"
 font_root = ET.parse(font_xml_path).getroot()
