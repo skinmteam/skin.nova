@@ -1,59 +1,59 @@
-# NOVA — Skin cinematográfica para Kodi
+# NOVA — Skin de cinema para Kodi
 
-NOVA é uma skin independente para Kodi, com navegação por controle remoto, menu lateral, destaque de conteúdo e fileiras de biblioteca.
+A NOVA é uma skin original com navegação de TV, destaque de mídia, categorias personalizadas e fileiras de biblioteca.
 
-## Instalação: somente o ZIP do repositório
+## Instalação — um único ZIP
 
-O único ZIP que aparece na página principal é o bootstrap do repositório:
+O único ZIP que aparece na página principal é o instalador do repositório:
 
-`repository.nova-1.0.4.zip`
+`repository.nova-1.0.5.zip`
 
 1. No Kodi, abra **Sistema → Gestor de arquivos → Adicionar origem**.
-2. Use `https://skinmteam.github.io/skin.nova/` e dê o nome `NOVA`.
+2. Informe `https://skinmteam.github.io/skin.nova/` e dê o nome `NOVA`.
 3. Abra **Add-ons → Instalar de um arquivo ZIP → NOVA**.
-4. Selecione `repository.nova-1.0.4.zip`.
-5. Depois abra **Instalar do repositório → NOVA Repository → Aparência → NOVA Netflix-style**.
-6. Instale a skin pelo catálogo interno do Kodi.
+4. Instale `repository.nova-1.0.5.zip`.
+5. Depois abra **Add-ons → Instalar do repositório → NOVA Repository → Aparência → NOVA Netflix-style**.
+6. A skin é instalada e atualizada pelo catálogo interno do repositório. Não instale um segundo ZIP da skin pela página principal.
 
-A skin continua sendo um ZIP real, mas fica dentro da estrutura do repositório. Ela não é publicada como segundo ZIP na página inicial.
+## Home
 
-## Fontes e tamanho das letras
+O cabeçalho tem NOVA, Home, Filmes, Séries, Categorias, busca e a foto do perfil ativo do Kodi. A área de destaque usa a arte, o logo, o título, a data de estreia, o gênero, a sinopse e a avaliação do item em foco. As fileiras mostram o conteúdo que já existe na biblioteca Kodi.
 
-A NOVA oferece três conjuntos de fontes: **NOVA Roboto**, **NOVA Arial** e **NOVA Grande**. Para escolher:
+## TMDb
 
-**Configurações do Kodi → Interface → Skin → Fontes**
+A skin lê os metadados e artes já importados para a biblioteca Kodi. Ela não faz scraping próprio, não chama diretamente a API do TMDb e não precisa de chave de API privada.
 
-O conjunto Roboto inclui Roboto Thin, distribuída com licença Apache 2.0. A opção Arial utiliza a fonte do próprio Kodi. A opção Grande aumenta os tamanhos das letras para facilitar a leitura na TV.
+Para preencher as informações, configure o scraper ao adicionar suas fontes:
+- **Filmes:** The Movie Database Python.
+- **Séries:** TMDb TV Shows.
 
-## Cores
+Na configuração do scraper de filmes, escolha TMDb como fonte de avaliação padrão para que a nota exibida na Home e a ordenação do Top 10 sejam a avaliação TMDb. Depois execute uma atualização da biblioteca. A disponibilidade dos scrapers depende da versão do Kodi e do repositório instalado.
 
-A skin oferece temas **Vermelho**, **Azul**, **Roxo**, **Verde** e **Dourado**.
+**Sobre o Top 10:** a fileira usa os dez títulos mais bem avaliados dentro da biblioteca local. Não é uma lista mundial ou de popularidade em tempo real.
 
-Para escolher: **Configurações do Kodi → Interface → Skin → Cores**.
+## Categorias personalizadas
 
-## Biblioteca e TMDb
+Abra **Categorias → Criar/editar categorias**. A skin oferece seis espaços. Em cada espaço:
+1. Escolha **Nome** e digite o rótulo que aparecerá na Home.
+2. Escolha **Conteúdo** e selecione uma pasta/caminho acessível pelo Kodi.
+3. Volte à Home. O atalho aparece automaticamente na fileira de categorias.
 
-A home da NOVA lê as informações que já estão na biblioteca do Kodi: título, ano, gênero, classificação, sinopse, pôster e fanart. A skin não chama a API do TMDb diretamente e não precisa de uma chave de API.
+O nome e o caminho ficam guardados nos ajustes da skin do Kodi. O botão **Limpar** remove a configuração daquele espaço.
 
-Para preencher a biblioteca com dados TMDb, configure o provedor de informações ao definir o conteúdo das pastas de filmes e séries:
+## Fontes e cores
 
-- Filmes: **The Movie Database Python** (quando disponível para sua versão do Kodi).
-- Séries: **TMDb TV Shows** (quando disponível para sua versão do Kodi).
+Em **Configurações do Kodi → Interface → Skin**:
+- Fontes: NOVA Roboto, NOVA Arial ou NOVA Grande.
+- Cores: Vermelho, Azul, Roxo, Verde ou Dourado.
 
-Depois de atualizar a biblioteca, as capas e sinopses importadas pelo Kodi aparecerão nas fileiras da home. A disponibilidade de cada scraper depende da versão do Kodi instalada.
+A Roboto Thin é incluída com a licença Apache 2.0 em `fonts/roboto_license.txt`. Arial usa o recurso de fonte já fornecido pelo Kodi.
 
-## Design
+## Atualizações e validação
 
-A interface utiliza padrões de navegação de TV recentes: menu lateral, área de destaque com arte e sinopse, ações de reprodução e fileiras de conteúdo. O layout é original da NOVA e usa somente o conteúdo e as artes existentes na biblioteca do usuário.
+Cada atualização enviada para `skin.nova.netflix/` aciona o GitHub Actions. O processo gera os arquivos gráficos, cria o ZIP da skin no datadir do repositório, atualiza `addons.xml` e seu MD5, valida os ZIPs/XML e publica GitHub Pages. O ZIP direto da skin não é exposto na raiz.
 
-## Atualizações
-
-Cada alteração em `skin.nova.netflix/` aciona o GitHub Actions. O processo recompõe a skin, o catálogo e o ZIP do repositório, valida os arquivos e publica o site no GitHub Pages. O site público mantém somente o ZIP bootstrap na raiz; a skin e seus metadados ficam dentro do datadir do repositório.
-
-## Compatibilidade
-
-A dependência mínima declarada é `xbmc.gui 5.14.0`. Os manifestos são verificados contra os esquemas Kodi Leia, Matrix e Nexus. A validação de pacotes não substitui o teste de navegação e reprodução no aparelho.
+O pipeline usa o verificador oficial de add-ons do Kodi nas linhas Leia, Matrix, Nexus, Omega, Piers e Q. Esses testes validam manifesto e pacote, mas não substituem a execução visual no aparelho.
 
 ## Licenças
 
-Código da skin: GPL-2.0-or-later. Roboto Thin: Apache License 2.0; a licença é incluída em `fonts/roboto_license.txt`.
+Código NOVA: GPL-2.0-or-later. Fonte Roboto Thin: Apache License 2.0.

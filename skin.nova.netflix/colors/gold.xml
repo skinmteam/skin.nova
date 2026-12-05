@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <colors>
-  <color name="NovaRed">FFE3A82B</color><color name="NovaFocus">FFE3A82B</color><color name="NovaWhite">FFFFFFFF</color><color name="NovaMuted">FFD1C2A4</color><color name="NovaBackground">FF0B0906</color><color name="NovaPanel">EE1D1810</color><color name="NovaShadow">CC000000</color>
+  <color name="NovaRed">FFE3A82B</color><color name="NovaFocus">FFE3A82B</color>
+  <color name="NovaWhite">FFFFFFFF</color><color name="NovaMuted">FFD1C2A4</color>
+  <color name="NovaBackground">FF0B0906</color><color name="NovaPanel">EE1D1810</color>
+  <color name="NovaRank">FF74603D</color><color name="NovaShadow">CC000000</color>
 </colors>

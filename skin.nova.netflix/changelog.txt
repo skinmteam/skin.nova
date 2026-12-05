@@ -1,0 +1,14 @@
+NOVA 0.4.0
+- Recria a Home com navegação superior: Home, Filmes, Séries e Categorias.
+- Adiciona busca nativa e foto do perfil Kodi no canto superior direito.
+- Adiciona destaque dinâmico com fanart, clearlogo, título, estreia, gênero, sinopse e avaliação da biblioteca.
+- Adiciona fileira Top 10 dos títulos mais bem avaliados da biblioteca local, com capa e posição numérica.
+- Adiciona seis categorias criadas pelo usuário com nome e caminho guardados nos ajustes da skin.
+- Adiciona páginas de Filmes, Séries e gerenciamento de categorias com cabeçalho compartilhado.
+- Atualiza opções de fontes: NOVA Roboto, NOVA Arial e NOVA Grande.
+- Atualiza temas de cores: Vermelho, Azul, Roxo, Verde e Dourado.
+- Mantém um único ZIP visível na raiz: repository.nova-1.0.5.zip. O ZIP da skin fica no catálogo do repositório.
+- Integra a biblioteca Kodi com o TMDb por meio dos scrapers oficiais configurados pelo usuário.
+
+NOVA 0.3.0
+- Primeira Home cinematográfica NOVA com tema e fonte selecionáveis.

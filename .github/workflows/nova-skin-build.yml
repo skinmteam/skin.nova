@@ -16,19 +16,19 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install artwork builder and Kodi's official add-on checker
+      - name: Install artwork builder and official Kodi add-on checker
         run: python -m pip install --disable-pip-version-check Pillow kodi-addon-checker
       - name: Generate NOVA artwork
         run: python skin.nova.netflix/tools/generate_artwork.py
       - name: Build repository bootstrap and internal skin ZIP
         run: python skin.nova.netflix/tools/package.py
-      - name: Prepare Kodi add-on packages
+      - name: Prepare installable Kodi add-ons
         run: |
           rm -rf .kodi-check
           mkdir -p .kodi-check/skin .kodi-check/repository.nova
@@ -36,12 +36,18 @@ jobs:
           unzip -q "site/skin.nova.netflix/repository.nova/skin.nova.netflix/skin.nova.netflix-${SKIN_VERSION}.zip" -d .kodi-check/skin
           cp site/skin.nova.netflix/repository.nova/repository.nova/addon.xml .kodi-check/repository.nova/
           cp skin.nova.netflix/icon.png skin.nova.netflix/fanart.jpg .kodi-check/repository.nova/
-      - name: Check skin and repository with Kodi Leia schema
+      - name: Check Kodi Leia schema
         run: python skin.nova.netflix/tools/run_kodi_addon_checker.py --branch leia --skip-dependency-checks .kodi-check/skin/skin.nova.netflix .kodi-check/repository.nova
-      - name: Check skin and repository with Kodi Matrix schema
+      - name: Check Kodi Matrix schema
         run: python skin.nova.netflix/tools/run_kodi_addon_checker.py --branch matrix --skip-dependency-checks .kodi-check/skin/skin.nova.netflix .kodi-check/repository.nova
-      - name: Check skin and repository with Kodi Nexus schema
+      - name: Check Kodi Nexus schema
         run: python skin.nova.netflix/tools/run_kodi_addon_checker.py --branch nexus --skip-dependency-checks .kodi-check/skin/skin.nova.netflix .kodi-check/repository.nova
+      - name: Check Kodi Omega schema
+        run: python skin.nova.netflix/tools/run_kodi_addon_checker.py --branch omega --skip-dependency-checks .kodi-check/skin/skin.nova.netflix .kodi-check/repository.nova
+      - name: Check Kodi Piers schema
+        run: python skin.nova.netflix/tools/run_kodi_addon_checker.py --branch piers --skip-dependency-checks .kodi-check/skin/skin.nova.netflix .kodi-check/repository.nova
+      - name: Check Kodi Q schema
+        run: python skin.nova.netflix/tools/run_kodi_addon_checker.py --branch q --skip-dependency-checks .kodi-check/skin/skin.nova.netflix .kodi-check/repository.nova
       - name: Upload validated repository site
         uses: actions/upload-pages-artifact@v3
         with:

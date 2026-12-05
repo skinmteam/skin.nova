@@ -1,1 +1,63 @@
-<?xml version="1.0" encoding="UTF-8"?><includes><include name="NovaBackdrop"><control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>media/background.png</texture></control><control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>media/hero_fade.png</texture></control></include></includes>
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+  <include name="NovaTopBar">
+    <control type="image">
+      <left>56</left><top>24</top><width>190</width><height>58</height>
+      <texture>media/logo.png</texture><aspectratio>keep</aspectratio>
+    </control>
+    <control type="button" id="9000">
+      <left>300</left><top>25</top><width>125</width><height>58</height>
+      <label>Home</label><font>NovaMenu</font><textcolor>NovaWhite</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
+      <onclick>ActivateWindow(Home)</onclick><onleft>9003</onleft><onright>9001</onright>
+    </control>
+    <control type="button" id="9001">
+      <left>435</left><top>25</top><width>145</width><height>58</height>
+      <label>Filmes</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
+      <onclick>ActivateWindow(Videos,videodb://movies/titles/,return)</onclick><onleft>9000</onleft><onright>9002</onright>
+    </control>
+    <control type="button" id="9002">
+      <left>590</left><top>25</top><width>145</width><height>58</height>
+      <label>Séries</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
+      <onclick>ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick><onleft>9001</onleft><onright>9003</onright>
+    </control>
+    <control type="button" id="9003">
+      <left>745</left><top>25</top><width>190</width><height>58</height>
+      <label>Categorias</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
+      <onclick>ActivateWindow(1110)</onclick><onleft>9002</onleft><onright>9004</onright>
+    </control>
+    <control type="button" id="9004">
+      <left>1540</left><top>25</top><width>130</width><height>58</height>
+      <label>⌕ Buscar</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
+      <onclick>VideoLibrary.Search</onclick><onleft>9003</onleft><onright>9005</onright>
+    </control>
+    <control type="image">
+      <left>1710</left><top>22</top><width>62</width><height>62</height>
+      <texture>$INFO[System.ProfileThumb]</texture><aspectratio>keep</aspectratio>
+      <visible>!String.IsEmpty(System.ProfileThumb)</visible>
+    </control>
+    <control type="image">
+      <left>1710</left><top>22</top><width>62</width><height>62</height>
+      <texture>media/profile.png</texture><aspectratio>keep</aspectratio>
+      <visible>String.IsEmpty(System.ProfileThumb)</visible>
+    </control>
+    <control type="label">
+      <left>1780</left><top>26</top><width>120</width><height>54</height>
+      <label>$INFO[System.ProfileName]</label><font>NovaSmall</font><textcolor>NovaWhite</textcolor><aligny>center</aligny>
+    </control>
+  </include>
+  <include name="NovaPageBackground">
+    <control type="image">
+      <left>0</left><top>0</top><width>1920</width><height>1080</height>
+      <texture>media/background.png</texture>
+    </control>
+    <control type="image">
+      <left>0</left><top>0</top><width>1920</width><height>1080</height>
+      <texture>media/hero_fade.png</texture>
+    </control>
+  </include>
+</includes>

@@ -4,6 +4,7 @@ import re
 import shutil
 import zipfile
 import xml.etree.ElementTree as ET
+
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,107 +13,171 @@ SITE = REPO_ROOT / "site"
 WORK = SITE / ".build"
 ADDON_ID = "skin.nova.netflix"
 REPOSITORY_ID = "repository.nova"
-REPOSITORY_VERSION = "1.0.4"
+SKIN_VERSION_EXPECTED = "0.4.0"
+REPOSITORY_VERSION = "1.0.5"
 BASE_URL = "https://skinmteam.github.io/skin.nova/skin.nova.netflix/repository.nova/"
 
-if SITE.exists():
-    shutil.rmtree(SITE)
-SITE.mkdir(parents=True)
-WORK.mkdir(parents=True)
 
-for asset in (ROOT / "icon.png", ROOT / "fanart.jpg"):
-    with Image.open(asset) as image:
-        image.verify()
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise SystemExit(message)
 
-skin_manifest = ET.parse(ROOT / "addon.xml").getroot()
-if skin_manifest.attrib.get("id") != ADDON_ID:
-    raise SystemExit(f"Unexpected skin ID: {skin_manifest.attrib.get('id')}")
-skin_extension = skin_manifest.find("extension[@point='xbmc.gui.skin']")
-if skin_extension is None or "default" in skin_extension.attrib:
-    raise SystemExit("Invalid Kodi skin extension metadata")
-if skin_extension.attrib.get("defaultresolution") != "1080i":
-    raise SystemExit("Skin must target the existing 1080i resolution folder")
-gui_import = skin_manifest.find("requires/import[@addon='xbmc.gui']")
-if gui_import is None or gui_import.attrib.get("version") != "5.14.0":
-    raise SystemExit("NOVA release must keep the validated Kodi Leia+ xbmc.gui ABI")
-if not (ROOT / "language/resource.language.en_gb/strings.po").is_file():
-    raise SystemExit("Required default en_GB language is missing")
-with Image.open(ROOT / "icon.png") as icon:
-    if icon.size not in ((256, 256), (512, 512)):
-        raise SystemExit(f"Icon size not accepted by Kodi: {icon.size}")
-
-skin_version = skin_manifest.attrib["version"]
-if skin_version != "0.3.0":
-    raise SystemExit(f"Unexpected skin release version: {skin_version}")
-
-font_xml = ET.parse(ROOT / "1080i/Font.xml").getroot()
-font_files = {entry.text.strip() for entry in font_xml.findall(".//filename") if entry.text}
-for font_file in font_files:
-    if font_file.lower() == "arial.ttf":
-        continue
-    if not (ROOT / "fonts" / font_file).is_file():
-        raise SystemExit(f"Font declared in Font.xml is missing: {font_file}")
-if len(font_xml.findall("fontset")) < 2:
-    raise SystemExit("At least two selectable fontsets are required")
-
-for path in sorted(ROOT.glob("colors/*.xml")):
-    ET.parse(path)
-    if path.name != "defaults.xml":
-        names = {node.attrib.get("name") for node in ET.parse(path).getroot().findall("color")}
-        required = {"NovaRed", "NovaFocus", "NovaWhite", "NovaMuted", "NovaBackground", "NovaPanel", "NovaShadow"}
-        if not required.issubset(names):
-            raise SystemExit(f"Incomplete color theme: {path.name}")
 
 def md5(path: Path) -> str:
     return hashlib.md5(path.read_bytes()).hexdigest()
+
 
 def write_md5(path: Path) -> Path:
     checksum = Path(str(path) + ".md5")
     checksum.write_text(md5(path), encoding="ascii")
     return checksum
 
+
 def zip_addon_folder(source_folder: Path, destination: Path, addon_id: str) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as archive:
         for file in sorted(source_folder.rglob("*")):
-            if file.is_file():
-                relative = file.relative_to(source_folder)
-                archive.write(file, (PurePosixPath(addon_id) / PurePosixPath(relative.as_posix())).as_posix())
+            if not file.is_file():
+                continue
+            relative = file.relative_to(source_folder)
+            archive.write(
+                file,
+                (PurePosixPath(addon_id) / PurePosixPath(relative.as_posix())).as_posix(),
+            )
+
 
 def verify_addon_zip(package: Path, addon_id: str, version: str) -> None:
-    if not package.is_file():
-        raise SystemExit(f"Missing ZIP: {package}")
+    require(package.is_file(), f"Missing ZIP: {package}")
     with zipfile.ZipFile(package) as archive:
-        bad = archive.testzip()
-        if bad:
-            raise SystemExit(f"Corrupt ZIP member: {bad}")
+        corrupt_member = archive.testzip()
+        require(corrupt_member is None, f"Corrupt ZIP member: {corrupt_member}")
         files = [name for name in archive.namelist() if not name.endswith("/")]
         roots = {PurePosixPath(name).parts[0] for name in files}
-        if roots != {addon_id}:
-            raise SystemExit(f"{package.name}: wrong ZIP root: {roots}")
+        require(roots == {addon_id}, f"{package.name}: expected only {addon_id}/, got {roots}")
         manifest_path = f"{addon_id}/addon.xml"
-        if manifest_path not in files:
-            raise SystemExit(f"{package.name}: missing {manifest_path}")
+        require(manifest_path in files, f"{package.name}: missing {manifest_path}")
         manifest = ET.fromstring(archive.read(manifest_path))
-        if manifest.attrib.get("id") != addon_id or manifest.attrib.get("version") != version:
-            raise SystemExit(f"{package.name}: add-on ID/version mismatch")
+        require(manifest.attrib.get("id") == addon_id, f"{package.name}: wrong add-on ID")
+        require(manifest.attrib.get("version") == version, f"{package.name}: wrong version")
         for name in files:
             if name.lower().endswith(".xml"):
                 ET.fromstring(archive.read(name))
         if addon_id == ADDON_ID:
-            if f"{addon_id}/fonts/Roboto-Thin.ttf" not in files:
-                raise SystemExit("Skin ZIP is missing the selectable Roboto font")
-            if f"{addon_id}/1080i/Home.xml" not in files:
-                raise SystemExit("Skin ZIP is missing the new Home window")
-            if f"{addon_id}/colors/blue.xml" not in files:
-                raise SystemExit("Skin ZIP is missing its color themes")
+            required_files = (
+                f"{addon_id}/1080i/Home.xml",
+                f"{addon_id}/1080i/CustomCategories.xml",
+                f"{addon_id}/1080i/Font.xml",
+                f"{addon_id}/fonts/Roboto-Thin.ttf",
+                f"{addon_id}/media/profile.png",
+                f"{addon_id}/media/chip.png",
+                f"{addon_id}/colors/blue.xml",
+                f"{addon_id}/colors/red.xml",
+                f"{addon_id}/colors/violet.xml",
+                f"{addon_id}/colors/green.xml",
+                f"{addon_id}/colors/gold.xml",
+            )
+            for required in required_files:
+                require(required in files, f"{package.name}: missing {required}")
     checksum = Path(str(package) + ".md5")
-    if not checksum.is_file() or checksum.read_text(encoding="ascii").strip() != md5(package):
-        raise SystemExit(f"{package.name}: missing or invalid MD5")
-    print(f"ZIP and MD5 OK: {package.name}")
+    require(checksum.is_file(), f"{package.name}: missing MD5")
+    require(checksum.read_text(encoding="ascii").strip() == md5(package),
+            f"{package.name}: MD5 mismatch")
+    print(f"ZIP OK + MD5 OK: {package.name}")
 
-# The skin archive is generated in a temporary folder and copied under the
-# repository datadir. It is not a second public download in the site root.
+
+# Start with a clean website. The only ZIP in its root is the repository
+# installer; the skin itself is published inside the repository datadir.
+if SITE.exists():
+    shutil.rmtree(SITE)
+SITE.mkdir(parents=True)
+WORK.mkdir(parents=True)
+
+for artwork in (ROOT / "icon.png", ROOT / "fanart.jpg"):
+    with Image.open(artwork) as image:
+        image.verify()
+with Image.open(ROOT / "icon.png") as icon:
+    require(icon.size in ((256, 256), (512, 512)),
+            f"Kodi icon must be 256x256 or 512x512, got {icon.size}")
+
+skin_manifest = ET.parse(ROOT / "addon.xml").getroot()
+require(skin_manifest.attrib.get("id") == ADDON_ID, "Unexpected skin add-on ID")
+skin_version = skin_manifest.attrib["version"]
+require(skin_version == SKIN_VERSION_EXPECTED,
+        f"Expected skin version {SKIN_VERSION_EXPECTED}, got {skin_version}")
+skin_extension = skin_manifest.find("extension[@point='xbmc.gui.skin']")
+require(skin_extension is not None, "Skin is missing xbmc.gui.skin extension")
+require(skin_extension.attrib.get("defaultresolution") == "1080i",
+        "Skin must target its existing 1080i folder")
+require("default" not in skin_extension.attrib,
+        "Remove invalid default attribute from xbmc.gui.skin")
+gui_import = skin_manifest.find("requires/import[@addon='xbmc.gui']")
+require(gui_import is not None and gui_import.attrib.get("version") == "5.14.0",
+        "NOVA must keep the validated Kodi Leia+ xbmc.gui ABI")
+require((ROOT / "language/resource.language.en_gb/strings.po").is_file(),
+        "Required en_GB language strings are missing")
+require((ROOT / "language/resource.language.pt_br/strings.po").is_file(),
+        "Required pt_BR language strings are missing")
+
+# Check the font registry and that every bundled font exists.
+font_xml_path = ROOT / "1080i/Font.xml"
+font_root = ET.parse(font_xml_path).getroot()
+fontsets = font_root.findall("fontset")
+require(len(fontsets) >= 3, "NOVA must provide at least three font choices")
+for entry in font_root.findall(".//filename"):
+    filename = (entry.text or "").strip()
+    if filename.lower() == "arial.ttf":
+        continue
+    require((ROOT / "fonts" / filename).is_file(),
+            f"Font declared in Font.xml is missing: {filename}")
+for fontset in fontsets:
+    names = {font.findtext("name") for font in fontset.findall("font")}
+    require({"NovaSmall", "NovaMenu", "NovaInfo", "NovaTitle", "NovaHero", "NovaRank"} <= names,
+            f"Incomplete fontset: {fontset.attrib.get('id')}")
+
+# Validate all available Kodi colour theme XML files.
+required_colors = {
+    "NovaRed", "NovaFocus", "NovaWhite", "NovaMuted",
+    "NovaBackground", "NovaPanel", "NovaRank", "NovaShadow",
+}
+color_files = sorted((ROOT / "colors").glob("*.xml"))
+for color_file in color_files:
+    color_root = ET.parse(color_file).getroot()
+    if color_file.name != "defaults.xml":
+        names = {node.attrib.get("name") for node in color_root.findall("color")}
+        require(required_colors <= names, f"Incomplete color theme: {color_file.name}")
+require({"red.xml", "blue.xml", "violet.xml", "green.xml", "gold.xml"} <=
+        {path.name for path in color_files}, "One or more selectable colour themes are missing")
+
+# Parse every skin window/manifest before packaging.
+xml_files = (
+    list((ROOT / "1080i").glob("*.xml"))
+    + list((ROOT / "colors").glob("*.xml"))
+    + [ROOT / "addon.xml"]
+)
+for xml_file in xml_files:
+    ET.parse(xml_file)
+    print("XML OK:", xml_file.relative_to(ROOT))
+
+home = (ROOT / "1080i/Home.xml").read_text(encoding="utf-8")
+for required in (
+    "NovaTopBar",
+    "Container(9400).ListItem.Art(fanart)",
+    "Container(9400).ListItem.Art(clearlogo)",
+    "Container(9400).ListItem.PlotOutline",
+    "Container(9400).ListItem.Premiered",
+    "Container(9400).ListItem.Rating",
+    "videodb://movies/titles/",
+    "ListItem.CurrentItem",
+    "NovaCategory6Name",
+):
+    require(required in home, f"Home is missing expected feature: {required}")
+
+category_window = (ROOT / "1080i/CustomCategories.xml").read_text(encoding="utf-8")
+for required in ("Skin.SetString(NovaCategory1Name)", "Skin.SetPath(NovaCategory1Path)",
+                 "Skin.Reset(NovaCategory6Name)", "Skin.Reset(NovaCategory6Path)"):
+    require(required in category_window, f"Custom category manager is missing: {required}")
+
+# Build the skin's real installable ZIP in a private work folder.
 skin_zip_name = f"{ADDON_ID}-{skin_version}.zip"
 skin_zip = WORK / skin_zip_name
 with zipfile.ZipFile(skin_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as archive:
@@ -122,10 +187,15 @@ with zipfile.ZipFile(skin_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as ar
         relative = file.relative_to(ROOT)
         if relative.parts[0] == "tools" or file.name == "README.md":
             continue
-        archive.write(file, (PurePosixPath(ADDON_ID) / PurePosixPath(relative.as_posix())).as_posix())
+        archive.write(
+            file,
+            (PurePosixPath(ADDON_ID) / PurePosixPath(relative.as_posix())).as_posix(),
+        )
 write_md5(skin_zip)
 verify_addon_zip(skin_zip, ADDON_ID, skin_version)
 
+# Place the skin ZIP in the standard Kodi repository datadir structure:
+# datadir/skin.nova.netflix/skin.nova.netflix-version.zip
 repository_data = SITE / ADDON_ID / REPOSITORY_ID
 skin_data = repository_data / ADDON_ID
 skin_data.mkdir(parents=True, exist_ok=True)
@@ -134,13 +204,14 @@ shutil.copy2(Path(str(skin_zip) + ".md5"), Path(str(skin_data / skin_zip.name) +
 for name in ("icon.png", "fanart.jpg"):
     shutil.copy2(ROOT / name, skin_data / name)
 changelog = ROOT / "changelog.txt"
-if changelog.exists():
+if changelog.is_file():
     shutil.copy2(changelog, skin_data / f"changelog-{skin_version}.txt")
 
+# Build the repository add-on that users install first.
 repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="{REPOSITORY_ID}" name="Nova Repository" version="{REPOSITORY_VERSION}" provider-name="skinmteam">
+<addon id="{REPOSITORY_ID}" name="NOVA Repository" version="{REPOSITORY_VERSION}" provider-name="skinmteam">
   <requires><import addon="xbmc.addon" version="12.0.0"/></requires>
-  <extension point="xbmc.addon.repository" name="Nova Repository">
+  <extension point="xbmc.addon.repository" name="NOVA Repository">
     <dir>
       <info compressed="false">{BASE_URL}addons.xml</info>
       <checksum>{BASE_URL}addons.xml.md5</checksum>
@@ -150,9 +221,11 @@ repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="
   </extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="pt_BR">NOVA Repository</summary>
-    <description lang="pt_BR">Repositório da skin NOVA para Kodi 18 Leia ou posterior.</description>
-    <platform>all</platform><license>GPL-2.0-or-later</license>
-    <website>https://github.com/skinmteam/skin.nova</website><source>https://github.com/skinmteam/skin.nova</source>
+    <description lang="pt_BR">Repositório da skin NOVA Netflix-style para Kodi 18 Leia ou posterior.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <website>https://github.com/skinmteam/skin.nova</website>
+    <source>https://github.com/skinmteam/skin.nova</source>
     <assets><icon>icon.png</icon><fanart>fanart.jpg</fanart></assets>
   </extension>
 </addon>
@@ -168,10 +241,12 @@ repository_zip = SITE / repository_zip_name
 zip_addon_folder(repository_folder, repository_zip, REPOSITORY_ID)
 write_md5(repository_zip)
 verify_addon_zip(repository_zip, REPOSITORY_ID, REPOSITORY_VERSION)
+
 repository_zip_in_datadir = repository_folder / repository_zip_name
 shutil.copy2(repository_zip, repository_zip_in_datadir)
 shutil.copy2(Path(str(repository_zip) + ".md5"), Path(str(repository_zip_in_datadir) + ".md5"))
 
+# Kodi repository master feed contains both the repository and the skin.
 repository_manifest = ET.parse(repository_folder / "addon.xml").getroot()
 skin_manifest = ET.parse(ROOT / "addon.xml").getroot()
 addons = ET.Element("addons")
@@ -181,58 +256,65 @@ ET.indent(addons, space="  ")
 addons_path = repository_data / "addons.xml"
 addons_bytes = ET.tostring(addons, encoding="UTF-8", xml_declaration=True)
 addons_path.write_bytes(addons_bytes)
-(repository_data / "addons.xml.md5").write_text(hashlib.md5(addons_bytes).hexdigest(), encoding="ascii")
+(repository_data / "addons.xml.md5").write_text(
+    hashlib.md5(addons_bytes).hexdigest(), encoding="ascii"
+)
 for name in ("icon.png", "fanart.jpg"):
     shutil.copy2(ROOT / name, repository_data / name)
 
+# HTTPDirectory in Kodi requires link text == href. Publish only the
+# repository bootstrap ZIP in the public root; the skin remains in datadir.
 index_html = f"""<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
-<html><head><title>Index of /</title></head>
-<body><h1>NOVA Kodi Repository</h1><ul>
-<li><a href="{repository_zip_name}">{repository_zip_name}</a></li>
-</ul></body></html>"""
+<html>
+<head><title>Index of /</title></head>
+<body>
+<h1>NOVA Kodi Repository</h1>
+<ul><li><a href="{repository_zip_name}">{repository_zip_name}</a></li></ul>
+</body>
+</html>
+"""
 (SITE / "index.html").write_text(index_html, encoding="utf-8")
 
-kodi_anchor = re.compile(r'<a href="([^"]*)"[^>]*>\s*(.*?)\s*</a>(.+?)(?=<a|</tr|$)', re.IGNORECASE | re.DOTALL)
-matches = kodi_anchor.findall(index_html)
+anchor_pattern = re.compile(
+    r'<a href="([^"]*)"[^>]*>\s*(.*?)\s*</a>(.+?)(?=<a|</tr|$)',
+    re.IGNORECASE | re.DOTALL,
+)
 visible_files = []
-for href, label, _metadata in matches:
-    href, label = href.strip(), re.sub(r"\s+", " ", label).strip()
-    if href != label:
-        raise SystemExit(f"Kodi ignores link: {href!r} != {label!r}")
+for href, label, _metadata in anchor_pattern.findall(index_html):
+    href = href.strip()
+    label = re.sub(r"\s+", " ", label).strip()
+    require(href == label, f"Kodi would ignore link: {href!r} != {label!r}")
     target = SITE / href
-    if not target.is_file() or target.suffix.lower() != ".zip":
-        raise SystemExit(f"Repository link does not point to a real ZIP: {href}")
+    require(target.is_file() and target.suffix.lower() == ".zip",
+            f"Repository link is not a real ZIP: {href}")
     visible_files.append(href)
-if visible_files != [repository_zip_name]:
-    raise SystemExit(f"Root must expose only the repository ZIP, got {visible_files}")
-if {path.name for path in SITE.glob("*.zip")} != {repository_zip_name}:
-    raise SystemExit("A direct skin ZIP or unexpected package is exposed at site root")
 
+require(visible_files == [repository_zip_name],
+        f"Public root must expose only {repository_zip_name}; found {visible_files}")
+require({path.name for path in SITE.glob("*.zip")} == {repository_zip_name},
+        "An extra ZIP is present in the public root")
+
+# Validate feed, checksums, package equality and Kodi datadir paths.
 feed_root = ET.parse(addons_path).getroot()
-feed_versions = {a.attrib.get("id"): a.attrib.get("version") for a in feed_root.findall("addon")}
-if feed_versions.get(REPOSITORY_ID) != REPOSITORY_VERSION or feed_versions.get(ADDON_ID) != skin_version:
-    raise SystemExit("Repository feed version mismatch")
-if hashlib.md5(addons_path.read_bytes()).hexdigest() != (repository_data / "addons.xml.md5").read_text(encoding="ascii").strip():
-    raise SystemExit("addons.xml MD5 mismatch")
+feed_versions = {node.attrib.get("id"): node.attrib.get("version")
+                 for node in feed_root.findall("addon")}
+require(feed_versions.get(ADDON_ID) == skin_version, "Skin missing from addons.xml")
+require(feed_versions.get(REPOSITORY_ID) == REPOSITORY_VERSION,
+        "Repository missing from addons.xml")
+feed_md5_path = repository_data / "addons.xml.md5"
+require(feed_md5_path.read_text(encoding="ascii").strip() == md5(addons_path),
+        "addons.xml MD5 mismatch")
 
-verify_addon_zip(skin_data / skin_zip_name, ADDON_ID, skin_version)
+verify_addon_zip(skin_data / skin_zip.name, ADDON_ID, skin_version)
 verify_addon_zip(repository_folder / repository_zip_name, REPOSITORY_ID, REPOSITORY_VERSION)
-
-for xml_file in list(ROOT.glob("1080i/*.xml")) + list(ROOT.glob("colors/*.xml")) + [ROOT / "addon.xml"]:
-    ET.parse(xml_file)
-home = (ROOT / "1080i/Home.xml").read_text(encoding="utf-8")
-for required in (
-    "Container(9020).ListItem.Art(fanart)",
-    "Container(9020).ListItem.Plot",
-    "ListItem.Art(poster)",
-    "<content>recentlyplayedmovies</content>",
-    '<content sortby="rating" sortorder="descending" limit="16">movies</content>',
-):
-    if required not in home:
-        raise SystemExit(f"Home missing native Kodi library binding: {required}")
+require((skin_data / skin_zip.name).read_bytes() == skin_zip.read_bytes(),
+        "Skin ZIP copied to datadir differs from generated package")
+require((repository_folder / repository_zip_name).read_bytes() == repository_zip.read_bytes(),
+        "Repository ZIP copied to datadir differs from bootstrap package")
 
 shutil.rmtree(WORK)
-print("Kodi HTTP directory OK: only the bootstrap repository ZIP is public at site root.")
-print(f"Repository ZIP: {repository_zip}")
-print(f"Skin ZIP inside repository: {skin_data / skin_zip_name}")
-print(f"Kodi feed: {addons_path}; skin {skin_version}; repository {REPOSITORY_VERSION}")
+print("Kodi site validation OK.")
+print(f"Public ZIP: {repository_zip}")
+print(f"Internal skin ZIP: {skin_data / skin_zip.name}")
+print(f"Feed: {addons_path}")
+print(f"Versions: repository {REPOSITORY_VERSION}; skin {skin_version}")
