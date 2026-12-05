@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window id="music">
+  <defaultcontrol always="true">9520</defaultcontrol>
+  <backgroundcolor>NovaBackground</backgroundcolor>
+  <views>9520</views>
+  <menucontrol>9000</menucontrol>
+  <controls>
+    <include>NovaPageBackground</include>
+    <include>NovaTopBar</include>
+    <control type="label">
+      <left>78</left><top>126</top><width>1300</width><height>72</height>
+      <label>MÚSICA</label><font>NovaHero</font><textcolor>NovaWhite</textcolor>
+    </control>
+    <control type="label">
+      <left>82</left><top>202</top><width>1350</width><height>42</height>
+      <label>$INFO[Container.NumItems] itens na biblioteca</label>
+      <font>NovaInfo</font><textcolor>NovaMuted</textcolor>
+    </control>
+    <control type="wraplist" id="9520">
+      <left>70</left><top>264</top><width>1790</width><height>760</height>
+      <orientation>horizontal</orientation><itemgap>22</itemgap><scrolltime>240</scrolltime>
+      <focusposition>3</focusposition>
+      <content sortby="title" sortorder="ascending">files</content>
+      <onleft>9000</onleft><onup>9002</onup><ondown>9520</ondown>
+      <itemlayout width="220" height="335">
+        <control type="image">
+          <left>14</left><top>0</top><width>190</width><height>240</height>
+          <texture>$INFO[ListItem.Art(thumb)]</texture><aspectratio>keep</aspectratio>
+        </control>
+        <control type="label">
+          <left>0</left><top>248</top><width>218</width><height>72</height>
+          <label>$INFO[ListItem.Label]</label><font>NovaSmall</font>
+          <textcolor>NovaMuted</textcolor><align>center</align><wrapmultiline>true</wrapmultiline>
+        </control>
+      </itemlayout>
+      <focusedlayout width="220" height="335">
+        <control type="image">
+          <left>14</left><top>0</top><width>190</width><height>240</height>
+          <texture>$INFO[ListItem.Art(thumb)]</texture><aspectratio>keep</aspectratio>
+          <bordertexture border="4">media/focus_border.png</bordertexture>
+        </control>
+        <control type="label">
+          <left>0</left><top>248</top><width>218</width><height>72</height>
+          <label>$INFO[ListItem.Label]</label><font>NovaSmall</font>
+          <textcolor>NovaWhite</textcolor><align>center</align><wrapmultiline>true</wrapmultiline>
+        </control>
+      </focusedlayout>
+    </control>
+    <control type="button" id="9591">
+      <left>1600</left><top>202</top><width>240</width><height>42</height>
+      <label>Atualizar biblioteca</label><font>NovaSmall</font>
+      <textcolor>NovaFocus</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <onclick>UpdateLibrary(music)</onclick><onleft>9520</onleft><ondown>9520</ondown>
+    </control>
+  </controls>
+</window>
