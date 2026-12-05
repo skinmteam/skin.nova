@@ -21,7 +21,7 @@
       <orientation>horizontal</orientation><itemgap>22</itemgap><scrolltime>240</scrolltime>
       <focusposition>3</focusposition>
       <content sortby="title" sortorder="ascending">files</content>
-      <onleft>9000</onleft><onup>9002</onup><ondown>9520</ondown>
+      <onleft>9000</onleft><onup>9000</onup><ondown>9520</ondown>
       <itemlayout width="220" height="335">
         <control type="image">
           <left>14</left><top>0</top><width>190</width><height>240</height>
