@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Nova Netflix-style\n"
+"Project-Id-Version: NOVA Netflix-style\n"
 "Language: en_GB\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -20,3 +20,216 @@ msgstr "TV Shows"
 msgctxt "#31003"
 msgid "Continue Watching"
 msgstr "Continue Watching"
+
+msgctxt "#31004"
+msgid "▶ Play"
+msgstr "▶ Play"
+
+msgctxt "#31005"
+msgid "More information"
+msgstr "More information"
+
+msgctxt "#31006"
+msgid "Your cinema starts here"
+msgstr "Your cinema starts here"
+
+msgctxt "#31007"
+msgid "Add your movies and TV folders to the Kodi library. When the TMDb provider is configured, posters, plots, release dates and ratings will appear here automatically."
+msgstr "Add your movies and TV folders to the Kodi library. When the TMDb provider is configured, posters, plots, release dates and ratings will appear here automatically."
+
+msgctxt "#31008"
+msgid "BROWSE BY CATEGORY"
+msgstr "BROWSE BY CATEGORY"
+
+msgctxt "#31009"
+msgid "My list"
+msgstr "My list"
+
+msgctxt "#31010"
+msgid "Trending"
+msgstr "Trending"
+
+msgctxt "#31011"
+msgid "Movies"
+msgstr "Movies"
+
+msgctxt "#31012"
+msgid "TV Shows"
+msgstr "TV Shows"
+
+msgctxt "#31013"
+msgid "Genres"
+msgstr "Genres"
+
+msgctxt "#31014"
+msgid "+ Create category"
+msgstr "+ Create category"
+
+msgctxt "#31015"
+msgid "TOP 10 • HIGHEST RATED IN YOUR LIBRARY"
+msgstr "TOP 10 • HIGHEST RATED IN YOUR LIBRARY"
+
+msgctxt "#31016"
+msgid "View all"
+msgstr "View all"
+
+msgctxt "#31017"
+msgid "Categories"
+msgstr "Categories"
+
+msgctxt "#31018"
+msgid "Search"
+msgstr "Search"
+
+msgctxt "#31019"
+msgid "MUSIC"
+msgstr "MUSIC"
+
+msgctxt "#31020"
+msgid "Update library"
+msgstr "Update library"
+
+msgctxt "#31021"
+msgid "MOVIES"
+msgstr "MOVIES"
+
+msgctxt "#31022"
+msgid "TV SHOWS"
+msgstr "TV SHOWS"
+
+msgctxt "#31023"
+msgid "Customize NOVA"
+msgstr "Customize NOVA"
+
+msgctxt "#31024"
+msgid "FONTS & TEXT"
+msgstr "FONTS & TEXT"
+
+msgctxt "#31025"
+msgid "In Kodi: Settings → Interface → Skin → Fonts. Choose NOVA Roboto, NOVA Arial or NOVA Grande."
+msgstr "In Kodi: Settings → Interface → Skin → Fonts. Choose NOVA Roboto, NOVA Arial or NOVA Grande."
+
+msgctxt "#31026"
+msgid "COLORS & THEMES"
+msgstr "COLORS & THEMES"
+
+msgctxt "#31027"
+msgid "In Kodi: Settings → Interface → Skin → Colors. Choose Red, Blue, Purple, Green or Gold."
+msgstr "In Kodi: Settings → Interface → Skin → Colors. Choose Red, Blue, Purple, Green or Gold."
+
+msgctxt "#31028"
+msgid "TMDb INFORMATION"
+msgstr "TMDb INFORMATION"
+
+msgctxt "#31029"
+msgid "To display posters, plots and artwork, configure the TMDb scraper for your Kodi movie and TV sources. NOVA displays the metadata and artwork already imported by Kodi."
+msgstr "To display posters, plots and artwork, configure the TMDb scraper for your Kodi movie and TV sources. NOVA displays the metadata and artwork already imported by Kodi."
+
+msgctxt "#31030"
+msgid "Open appearance settings"
+msgstr "Open appearance settings"
+
+msgctxt "#31031"
+msgid "Back to Home"
+msgstr "Back to Home"
+
+msgctxt "#31032"
+msgid "Play / Pause"
+msgstr "Play / Pause"
+
+msgctxt "#31033"
+msgid "Subtitles"
+msgstr "Subtitles"
+
+msgctxt "#31034"
+msgid "Audio"
+msgstr "Audio"
+
+msgctxt "#31035"
+msgid "Your categories"
+msgstr "Your categories"
+
+msgctxt "#31036"
+msgid "Create up to six shortcuts to library folders or paths. Set a name and choose the content."
+msgstr "Create up to six shortcuts to library folders or paths. Set a name and choose the content."
+
+msgctxt "#31037"
+msgid "Category 1"
+msgstr "Category 1"
+
+msgctxt "#31038"
+msgid "Category 2"
+msgstr "Category 2"
+
+msgctxt "#31039"
+msgid "Category 3"
+msgstr "Category 3"
+
+msgctxt "#31040"
+msgid "Category 4"
+msgstr "Category 4"
+
+msgctxt "#31041"
+msgid "Category 5"
+msgstr "Category 5"
+
+msgctxt "#31042"
+msgid "Category 6"
+msgstr "Category 6"
+
+msgctxt "#31043"
+msgid "Name"
+msgstr "Name"
+
+msgctxt "#31044"
+msgid "Choose content"
+msgstr "Choose content"
+
+msgctxt "#31045"
+msgid "Clear"
+msgstr "Clear"
+
+msgctxt "#31046"
+msgid "After setting a name and content, the shortcut appears in the Home category row. All six slots are saved in skin settings."
+msgstr "After setting a name and content, the shortcut appears in the Home category row. All six slots are saved in skin settings."
+
+msgctxt "#31047"
+msgid "Appearance"
+msgstr "Appearance"
+
+msgctxt "#31048"
+msgid "Back to Home"
+msgstr "Back to Home"
+
+msgctxt "#31049"
+msgid "NOVA Appearance"
+msgstr "NOVA Appearance"
+
+msgctxt "#31050"
+msgid "Fonts, text size and colors are selected in Kodi's native settings."
+msgstr "Fonts, text size and colors are selected in Kodi's native settings."
+
+msgctxt "#31051"
+msgid "Choose font and size"
+msgstr "Choose font and size"
+
+msgctxt "#31052"
+msgid "Choose color theme"
+msgstr "Choose color theme"
+
+msgctxt "#31053"
+msgid "Fonts: NOVA Roboto, NOVA Arial and NOVA Grande."
+msgstr "Fonts: NOVA Roboto, NOVA Arial and NOVA Grande."
+
+msgctxt "#31054"
+msgid "Colors: Red, Blue, Purple, Green and Gold."
+msgstr "Colors: Red, Blue, Purple, Green and Gold."
+
+msgctxt "#31055"
+msgid "In Kodi, open Settings → Interface → Skin and choose Fonts or Colors. Your selections are saved for the next startup."
+msgstr "In Kodi, open Settings → Interface → Skin and choose Fonts or Colors. Your selections are saved for the next startup."
+
+msgctxt "#31056"
+msgid "Back"
+msgstr "Back"
+
