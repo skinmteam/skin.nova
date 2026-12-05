@@ -266,7 +266,7 @@ for obsolete_window in (
     require(not (ROOT / "1080i" / obsolete_window).exists(),
             f"Obsolete, non-standard window file remains: {obsolete_window}")
 for custom_window in sorted((ROOT / "1080i").glob("custom*.xml")):
-    match = re.fullmatch(r"custom(\d{4})\.xml, custom_window.name)
+    match = re.fullmatch(r"custom(\d{4})\.xml", custom_window.name)
     require(match is not None,
             f"Custom Kodi window must use customNNNN.xml naming: {custom_window.name}")
     window_id = int(match.group(1))
