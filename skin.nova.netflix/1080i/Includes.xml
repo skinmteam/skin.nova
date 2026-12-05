@@ -27,7 +27,7 @@
       <left>745</left><top>25</top><width>190</width><height>58</height>
       <label>Categorias</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor>
       <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
-      <onclick>ActivateWindow(1110)</onclick><onleft>9002</onleft><onright>9004</onright>
+      <onclick>ActivateWindow(11100)</onclick><onleft>9002</onleft><onright>9004</onright>
     </control>
     <control type="button" id="9004">
       <left>1540</left><top>25</top><width>130</width><height>58</height>
