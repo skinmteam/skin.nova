@@ -14,4 +14,4 @@ for n,c in [('button.png',(30,30,32,230)),('button_focus.png',(229,9,20,255)),('
 logo=Image.new('RGBA',(500,140));d=ImageDraw.Draw(logo)
 try:font=ImageFont.truetype('DejaVuSans-Bold.ttf',100)
 except:font=ImageFont.load_default()
-d.text((5,10),'NOVA',font=font,fill=(229,9,20,255));logo.save(m/'logo.png');logo.resize((256,72)).save(r/'icon.png');im.resize((1280,720)).save(r/'fanart.jpg',quality=86)
+d.text((5,10),'NOVA',font=font,fill=(229,9,20,255));logo.save(m/'logo.png');im.resize((1280,720)).save(r/'fanart.jpg',quality=86)
