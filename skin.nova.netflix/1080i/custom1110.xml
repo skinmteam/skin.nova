@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window id="1110">
-  <defaultcontrol>9701</defaultcontrol>
+  <defaultcontrol>9711</defaultcontrol>
   <backgroundcolor>NovaBackground</backgroundcolor>
   <controls>
     <include>NovaPageBackground</include><include>NovaTopBar</include>
