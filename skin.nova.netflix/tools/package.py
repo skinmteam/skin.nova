@@ -170,7 +170,7 @@ for language_path in (
     available_ids = set(re.findall(r'msgctxt "#([0-9]+)"', po_text))
     require(localized_ids <= available_ids,
             f"{language_path.parent.name} is missing localized IDs: {sorted(localized_ids - available_ids)}")
-    require(len(available_ids) == len(re.findall(r'msgctxt "#(\\d+)"', po_text)),
+    require(len(available_ids) == len(re.findall(r'msgctxt "#([0-9]+)"', po_text)),
             f"Duplicate localization IDs in {language_path.parent.name}")
 
 # Check the font registry and that every bundled font exists.
