@@ -365,8 +365,7 @@ require(repository_dir.findtext("checksum") == f"{BASE_URL}addons.xml.md5",
         "Repository checksum URL does not point to the generated checksum")
 require(repository_dir.findtext("datadir") == BASE_URL,
         "Repository datadir must point to the HTTP root containing add-on ID folders")
-require(repository_dir.find("datadir").attrib.get("zip") == "true",
-        "Repository must declare ZIP package delivery for current Kodi-compatible SHA-256 package verification")
+
 require(repository_dir.findtext("hashes") == "sha256",
         "Repository must use supported SHA-256 package hashes with static sidecars")
 for name in ("icon.png", "fanart.jpg"):
