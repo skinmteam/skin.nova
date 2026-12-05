@@ -14,7 +14,7 @@ WORK = SITE / ".build"
 ADDON_ID = "skin.nova.netflix"
 REPOSITORY_ID = "repository.nova"
 SKIN_VERSION_EXPECTED = "0.4.1"
-REPOSITORY_VERSION = "1.0.6"
+REPOSITORY_VERSION = "1.0.7"
 BASE_URL = "https://skinmteam.github.io/skin.nova/skin.nova.netflix/repository.nova/"
 
 
@@ -234,10 +234,13 @@ repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="
       <info compressed="false">{BASE_URL}addons.xml</info>
       <checksum>{BASE_URL}addons.xml.md5</checksum>
       <datadir zip="true">{BASE_URL}</datadir>
+      <hashes>false</hashes>
       <artdir>{BASE_URL}</artdir>
     </dir>
   </extension>
   <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">NOVA Repository for the NOVA Netflix-style Kodi skin</summary>
+    <description lang="en_GB">Repository providing the NOVA Netflix-style skin and its updates for Kodi.</description>
     <summary lang="pt_BR">NOVA Repository</summary>
     <description lang="pt_BR">Repositório da skin NOVA Netflix-style para Kodi 18 Leia ou posterior.</description>
     <platform>all</platform>
@@ -250,7 +253,25 @@ repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="
 """
 repository_folder = repository_data / REPOSITORY_ID
 repository_folder.mkdir(parents=True, exist_ok=True)
-(repository_folder / "addon.xml").write_text(repository_manifest_text, encoding="utf-8")
+repository_manifest_path = repository_folder / "addon.xml"
+repository_manifest_path.write_text(repository_manifest_text, encoding="utf-8")
+repository_manifest_check = ET.parse(repository_manifest_path).getroot()
+repository_metadata_check = repository_manifest_check.find("extension[@point='xbmc.addon.metadata']")
+require(repository_metadata_check is not None, "Repository metadata extension is missing")
+require(repository_metadata_check.find("summary[@lang='en_GB']") is not None,
+        "Repository must include an en_GB summary")
+require(repository_metadata_check.find("description[@lang='en_GB']") is not None,
+        "Repository must include an en_GB description")
+repository_dir = repository_manifest_check.find("extension[@point='xbmc.addon.repository']/dir")
+require(repository_dir is not None, "Repository directory definition is missing")
+require(repository_dir.findtext("info") == f"{BASE_URL}addons.xml",
+        "Repository info URL does not point to the generated master feed")
+require(repository_dir.findtext("checksum") == f"{BASE_URL}addons.xml.md5",
+        "Repository checksum URL does not point to the generated checksum")
+require(repository_dir.findtext("datadir") == BASE_URL,
+        "Repository datadir does not match the package layout")
+require(repository_dir.findtext("hashes") == "false",
+        "Repository must disable conditional package hash checks for reliable downloads")
 for name in ("icon.png", "fanart.jpg"):
     shutil.copy2(ROOT / name, repository_folder / name)
 
@@ -319,6 +340,25 @@ feed_versions = {node.attrib.get("id"): node.attrib.get("version")
 require(feed_versions.get(ADDON_ID) == skin_version, "Skin missing from addons.xml")
 require(feed_versions.get(REPOSITORY_ID) == REPOSITORY_VERSION,
         "Repository missing from addons.xml")
+for feed_addon in feed_root.findall("addon"):
+    feed_metadata = feed_addon.find("extension[@point='xbmc.addon.metadata']")
+    require(feed_metadata is not None,
+            f"Feed add-on {feed_addon.attrib.get('id')} has no metadata extension")
+    require(feed_metadata.find("summary[@lang='en_GB']") is not None,
+            f"Feed add-on {feed_addon.attrib.get('id')} lacks an en_GB summary")
+    require(feed_metadata.find("description[@lang='en_GB']") is not None,
+            f"Feed add-on {feed_addon.attrib.get('id')} lacks an en_GB description")
+skin_feed_addon = next((node for node in feed_root.findall("addon")
+                        if node.attrib.get("id") == ADDON_ID), None)
+require(skin_feed_addon is not None, "NOVA skin is not indexed in addons.xml")
+skin_feed_extension = skin_feed_addon.find("extension[@point='xbmc.gui.skin']")
+require(skin_feed_extension is not None,
+        "NOVA skin is not classified as a xbmc.gui.skin add-on in addons.xml")
+skin_feed_res = skin_feed_extension.find("res")
+require(skin_feed_res is not None
+        and skin_feed_res.attrib.get("folder") == "1080i"
+        and skin_feed_res.attrib.get("default") == "true",
+        "NOVA skin resolution is not present in the published master feed")
 feed_md5_path = repository_data / "addons.xml.md5"
 require(feed_md5_path.read_text(encoding="ascii").strip() == md5(addons_path),
         "addons.xml MD5 mismatch")
