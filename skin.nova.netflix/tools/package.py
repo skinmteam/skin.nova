@@ -13,9 +13,9 @@ SITE = REPO_ROOT / "site"
 WORK = SITE / ".build"
 ADDON_ID = "skin.nova.netflix"
 REPOSITORY_ID = "repository.nova"
-SKIN_VERSION_EXPECTED = "0.4.3"
-REPOSITORY_VERSION = "1.0.8"
-BASE_URL = "https://skinmteam.github.io/skin.nova/skin.nova.netflix/repository.nova/"
+SKIN_VERSION_EXPECTED = "0.4.4"
+REPOSITORY_VERSION = "1.0.9"
+BASE_URL = "https://skinmteam.github.io/skin.nova/"
 
 
 def require(condition: bool, message: str) -> None:
@@ -75,8 +75,8 @@ def verify_addon_zip(package: Path, addon_id: str, version: str) -> None:
         if addon_id == ADDON_ID:
             required_files = (
                 f"{addon_id}/1080i/Home.xml",
-                f"{addon_id}/1080i/custom1100.xml",
-                f"{addon_id}/1080i/custom1101.xml",
+                f"{addon_id}/1080i/custom11100.xml",
+                f"{addon_id}/1080i/custom11101.xml",
                 f"{addon_id}/1080i/MyVideoNav.xml",
                 f"{addon_id}/1080i/MyMusicNav.xml",
                 f"{addon_id}/1080i/Font.xml",
@@ -135,8 +135,8 @@ require(skin_version == SKIN_VERSION_EXPECTED,
         f"Expected skin version {SKIN_VERSION_EXPECTED}, got {skin_version}")
 skin_extension = skin_manifest.find("extension[@point='xbmc.gui.skin']")
 require(skin_extension is not None, "Skin is missing xbmc.gui.skin extension")
-require(skin_extension.attrib.get("defaultresolution") == "1080i",
-        "Skin must target its existing 1080i folder")
+require("defaultresolution" not in skin_extension.attrib,
+        "Use the Kodi res folder entry instead of deprecated defaultresolution")
 require("default" not in skin_extension.attrib,
         "Remove invalid default attribute from xbmc.gui.skin")
 skin_resolutions = skin_extension.findall("res")
@@ -146,7 +146,7 @@ default_res = skin_resolutions[0]
 require(
     default_res.attrib.get("width") == "1920"
     and default_res.attrib.get("height") == "1080"
-    and default_res.attrib.get("aspect") == "16:9"
+    and default_res.attrib.get("aspect") == "1.78"
     and default_res.attrib.get("default") == "true"
     and default_res.attrib.get("folder") == "1080i",
     "Skin must declare 1920x1080 16:9 default resolution in the 1080i folder",
@@ -241,7 +241,7 @@ for required in (
 ):
     require(required in home, f"Home is missing expected feature: {required}")
 
-category_window = (ROOT / "1080i/custom1100.xml").read_text(encoding="utf-8")
+category_window = (ROOT / "1080i/custom11100.xml").read_text(encoding="utf-8")
 for required in ("<window id=\"1100\">", "Skin.SetString(NovaCategory1Name)", "Skin.SetPath(NovaCategory1Path)",
                  "Skin.Reset(NovaCategory6Name)", "Skin.Reset(NovaCategory6Path)"):
     require(required in category_window, f"Custom category manager is missing: {required}")
@@ -258,9 +258,9 @@ category_default = category_root.findtext("defaultcontrol")
 category_control_ids = {node.attrib.get("id") for node in category_root.findall(".//control")}
 require(category_default in category_control_ids,
         f"Category manager default focus {category_default!r} does not exist")
-settings_window = (ROOT / "1080i/custom1101.xml").read_text(encoding="utf-8")
-require('<window id="1101">' in settings_window,
-        "NOVA appearance window must be custom1101.xml with window ID 1101")
+settings_window = (ROOT / "1080i/custom11101.xml").read_text(encoding="utf-8")
+require('<window id="11101">' in settings_window,
+        "NOVA appearance window must be custom11101.xml with window ID 11101")
 settings_root = ET.fromstring(settings_window)
 settings_default = settings_root.findtext("defaultcontrol")
 settings_control_ids = {node.attrib.get("id") for node in settings_root.findall(".//control")}
@@ -274,18 +274,18 @@ require('<window id="music">' in music_window and "<content" in music_window,
         "Kodi music navigation window is missing its standard definition")
 for obsolete_window in (
     "CustomCategories.xml", "NovaSettings.xml", "Movies.xml", "TVShows.xml",
-    "Music.xml", "custom1110.xml", "custom1111.xml",
-    "custom11100.xml", "custom11101.xml",
+    "Music.xml", "custom1100.xml", "custom1101.xml",
+    "
 ):
     require(not (ROOT / "1080i" / obsolete_window).exists(),
             f"Obsolete, non-standard window file remains: {obsolete_window}")
 for custom_window in sorted((ROOT / "1080i").glob("custom*.xml")):
-    match = re.fullmatch(r"custom(\d{4})\.xml", custom_window.name)
+    match = re.fullmatch(r"custom(\d{5})\.xml", custom_window.name)
     require(match is not None,
             f"Custom Kodi window must use customNNNN.xml naming: {custom_window.name}")
     window_id = int(match.group(1))
-    require(1100 <= window_id <= 1199,
-            f"Custom Kodi window ID must be in reserved 1100–1199 range: {window_id}")
+    require(11100 <= window_id <= 11199,
+            f"Custom Kodi window ID must be in reserved 11100–11199 range: {window_id}")
     custom_root = ET.parse(custom_window).getroot()
     require(custom_root.attrib.get("id") == str(window_id),
             f"Custom window filename and XML id do not match: {custom_window.name}")
@@ -310,7 +310,7 @@ verify_addon_zip(skin_zip, ADDON_ID, skin_version)
 
 # Place the skin ZIP in the standard Kodi repository datadir structure:
 # datadir/skin.nova.netflix/skin.nova.netflix-version.zip
-repository_data = SITE / ADDON_ID / REPOSITORY_ID
+repository_data = SITE  # Kodi repository HTTP root
 skin_data = repository_data / ADDON_ID
 skin_data.mkdir(parents=True, exist_ok=True)
 shutil.copy2(skin_zip, skin_data / skin_zip.name)
@@ -330,7 +330,7 @@ repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="
     <dir>
       <info compressed="false">{BASE_URL}addons.xml</info>
       <checksum>{BASE_URL}addons.xml.md5</checksum>
-      <datadir zip="true">{BASE_URL}</datadir>
+      <datadir>{BASE_URL}</datadir>
       <hashes>sha256</hashes>
     </dir>
   </extension>
@@ -365,7 +365,7 @@ require(repository_dir.findtext("info") == f"{BASE_URL}addons.xml",
 require(repository_dir.findtext("checksum") == f"{BASE_URL}addons.xml.md5",
         "Repository checksum URL does not point to the generated checksum")
 require(repository_dir.findtext("datadir") == BASE_URL,
-        "Repository datadir does not match the package layout")
+        "Repository datadir must point to the HTTP root containing add-on ID folders")
 require(repository_dir.findtext("hashes") == "sha256",
         "Repository must use supported SHA-256 package hashes with static sidecars")
 for name in ("icon.png", "fanart.jpg"):
@@ -396,8 +396,6 @@ addons_path.write_bytes(addons_bytes)
 (repository_data / "addons.xml.md5").write_text(
     hashlib.md5(addons_bytes).hexdigest(), encoding="ascii"
 )
-for name in ("icon.png", "fanart.jpg"):
-    shutil.copy2(ROOT / name, repository_data / name)
 
 # HTTPDirectory in Kodi requires link text == href. Publish only the
 # repository bootstrap ZIP in the public root; the skin remains in datadir.
