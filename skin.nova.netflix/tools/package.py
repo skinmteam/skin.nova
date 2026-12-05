@@ -1,10 +1,16 @@
 from pathlib import Path
 import zipfile, hashlib, shutil, xml.etree.ElementTree as ET
+from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
 site = Path("site")
 repo = site / "skin.nova.netflix" / "repository.nova"
 repo.mkdir(parents=True, exist_ok=True)
+# Fail the build if the image assets are malformed before publishing.
+for asset in (root / "icon.png", root / "fanart.jpg"):
+    with Image.open(asset) as image:
+        image.verify()
+
 version = ET.parse(root / "addon.xml").getroot().attrib["version"]
 skin_zip = site / "downloads" / f"skin.nova.netflix-{version}.zip"
 skin_zip.parent.mkdir(parents=True, exist_ok=True)
@@ -74,6 +80,23 @@ ET.ElementTree(addons).write(addons_path, encoding="utf-8", xml_declaration=True
     f'<a href="repository.nova-{repository_version}.zip">repository.nova-{repository_version}.zip</a>',
     encoding="utf-8"
 )
+
+# Verify the repository manifest schema and both installable ZIPs before publishing.
+repository_tree = ET.parse(repository_folder / "addon.xml").getroot()
+repository_dir = repository_tree.find("extension[@point='xbmc.addon.repository']/dir")
+assert repository_dir is not None, "Kodi repository XML must contain an <dir> block"
+assert repository_dir.findtext("info") == base + "addons.xml"
+assert repository_dir.findtext("checksum") == base + "addons.xml.md5"
+assert repository_dir.findtext("datadir") == base
+assert hashlib.md5(addons_path.read_bytes()).hexdigest() == (repo / "addons.xml.md5").read_text()
+for package in (repository_zip, skin_data / skin_zip.name):
+    with zipfile.ZipFile(package) as archive:
+        assert archive.testzip() is None, f"Corrupt ZIP: {package}"
+        assert any(name.endswith("addon.xml") for name in archive.namelist()), f"Missing addon.xml: {package}"
+with zipfile.ZipFile(skin_data / skin_zip.name) as archive:
+    assert "skin.nova.netflix/icon.png" in archive.namelist(), "Skin ZIP is missing its icon"
+with zipfile.ZipFile(repository_zip) as archive:
+    assert "repository.nova/icon.png" in archive.namelist(), "Repository ZIP is missing its icon"
 
 # Preserve the requested minimal root page: title and only two ZIP files.
 (site / "index.html").write_text(
