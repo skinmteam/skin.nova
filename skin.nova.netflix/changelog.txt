@@ -1,4 +1,8 @@
 NOVA 0.4.3 / Repository 1.0.8
+- Inclui o texto integral da licença GPL-2.0-or-later exigida pelas regras de distribuição de skins.
+- Reforça os testes de integridade do ícone opaco, fanart, licença, IDs e nomes de janelas personalizados.
+- Reduz a dependência xbmc.gui para o ABI compatível com Kodi Krypton (5.12.0), mantendo a compatibilidade com Leia e versões posteriores.
+- Adiciona validação oficial do Kodi Krypton no pipeline, além das versões já verificadas.
 - Corrige as janelas personalizadas para os IDs oficialmente reservados pelo Kodi (1100 e 1101) e os nomes custom1100.xml/custom1101.xml; atualiza todos os atalhos e o retorno de navegação.
 - Reforça a verificação do pacote e do catálogo para exigir IDs customizados dentro da faixa 1100–1199 e arquivos customN.xml correspondentes.
 - Ajusta o repositório para evitar negociação de hash HTTP por cabeçalho em hospedagem estática GitHub Pages, mantendo ZIPs e sidecars de checksum.
