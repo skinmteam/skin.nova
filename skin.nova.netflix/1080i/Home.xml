@@ -80,14 +80,14 @@
         <item id="2"><label>Em alta</label><onclick>SetFocus(9400)</onclick></item>
         <item id="3"><label>Filmes</label><onclick>ActivateWindow(Videos,videodb://movies/titles/,return)</onclick></item>
         <item id="4"><label>Séries</label><onclick>ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick></item>
-        <item id="5"><label>Gêneros</label><onclick>ActivateWindow(11100)</onclick></item>
+        <item id="5"><label>Gêneros</label><onclick>ActivateWindow(1100)</onclick></item>
         <item id="6"><label>$INFO[Skin.String(NovaCategory1Name)]</label><onclick>ActivateWindow(Videos,$INFO[Skin.String(NovaCategory1Path)],return)</onclick><visible>!String.IsEmpty(Skin.String(NovaCategory1Name)) + !String.IsEmpty(Skin.String(NovaCategory1Path))</visible></item>
         <item id="7"><label>$INFO[Skin.String(NovaCategory2Name)]</label><onclick>ActivateWindow(Videos,$INFO[Skin.String(NovaCategory2Path)],return)</onclick><visible>!String.IsEmpty(Skin.String(NovaCategory2Name)) + !String.IsEmpty(Skin.String(NovaCategory2Path))</visible></item>
         <item id="8"><label>$INFO[Skin.String(NovaCategory3Name)]</label><onclick>ActivateWindow(Videos,$INFO[Skin.String(NovaCategory3Path)],return)</onclick><visible>!String.IsEmpty(Skin.String(NovaCategory3Name)) + !String.IsEmpty(Skin.String(NovaCategory3Path))</visible></item>
         <item id="9"><label>$INFO[Skin.String(NovaCategory4Name)]</label><onclick>ActivateWindow(Videos,$INFO[Skin.String(NovaCategory4Path)],return)</onclick><visible>!String.IsEmpty(Skin.String(NovaCategory4Name)) + !String.IsEmpty(Skin.String(NovaCategory4Path))</visible></item>
         <item id="10"><label>$INFO[Skin.String(NovaCategory5Name)]</label><onclick>ActivateWindow(Videos,$INFO[Skin.String(NovaCategory5Path)],return)</onclick><visible>!String.IsEmpty(Skin.String(NovaCategory5Name)) + !String.IsEmpty(Skin.String(NovaCategory5Path))</visible></item>
         <item id="11"><label>$INFO[Skin.String(NovaCategory6Name)]</label><onclick>ActivateWindow(Videos,$INFO[Skin.String(NovaCategory6Path)],return)</onclick><visible>!String.IsEmpty(Skin.String(NovaCategory6Name)) + !String.IsEmpty(Skin.String(NovaCategory6Path))</visible></item>
-        <item id="12"><label>+ Criar categoria</label><onclick>ActivateWindow(11100)</onclick></item>
+        <item id="12"><label>+ Criar categoria</label><onclick>ActivateWindow(1100)</onclick></item>
       </content>
       <itemlayout width="178" height="56">
         <control type="image"><left>0</left><top>0</top><width>178</width><height>50</height><texture>media/chip.png</texture></control>
