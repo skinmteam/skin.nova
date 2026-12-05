@@ -1,1 +1,10 @@
-<?xml version="1.0" encoding="UTF-8"?><colors><color name="NovaRed">FFE50914</color><color name="NovaWhite">FFFFFFFF</color><color name="NovaMuted">FFB3B3B3</color><color name="NovaBackground">FF090909</color></colors>
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+  <color name="NovaRed">FFE50914</color>
+  <color name="NovaFocus">FFE50914</color>
+  <color name="NovaWhite">FFFFFFFF</color>
+  <color name="NovaMuted">FFB8B8B8</color>
+  <color name="NovaBackground">FF07080A</color>
+  <color name="NovaPanel">EE111317</color>
+  <color name="NovaShadow">CC000000</color>
+</colors>

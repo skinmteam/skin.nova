@@ -1,21 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<window id="10000"><defaultcontrol>9000</defaultcontrol><controls>
-<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>media/background.png</texture></control>
-<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>media/hero_fade.png</texture></control>
-<control type="image"><left>80</left><top>45</top><width>220</width><height>70</height><texture>media/logo.png</texture><aspectratio>keep</aspectratio></control>
-<control type="group"><left>350</left><top>50</top><width>1500</width><height>80</height>
-<control type="button" id="9000"><left>0</left><top>0</top><width>200</width><height>60</height><label>Início</label><onclick>ActivateWindow(Home)</onclick><onright>9001</onright></control>
-<control type="button" id="9001"><left>210</left><top>0</top><width>200</width><height>60</height><label>Filmes</label><onclick>ActivateWindow(Videos,MovieTitles,return)</onclick><onleft>9000</onleft><onright>9002</onright></control>
-<control type="button" id="9002"><left>420</left><top>0</top><width>200</width><height>60</height><label>Séries</label><onclick>ActivateWindow(Videos,TVShowTitles,return)</onclick><onleft>9001</onleft><onright>9003</onright></control>
-<control type="button" id="9003"><left>630</left><top>0</top><width>230</width><height>60</height><label>Minha lista</label><onclick>ActivateWindow(Videos)</onclick><onleft>9002</onleft><onright>9004</onright></control>
-<control type="button" id="9004"><left>870</left><top>0</top><width>200</width><height>60</height><label>Música</label><onclick>ActivateWindow(Music)</onclick><onleft>9003</onleft><onright>9005</onright></control>
-<control type="button" id="9005"><left>1080</left><top>0</top><width>260</width><height>60</height><label>Configurações</label><onclick>ActivateWindow(Settings)</onclick><onleft>9004</onleft><onright>9000</onright></control></control>
-<control type="label"><left>100</left><top>250</top><width>900</width><height>110</height><label>SEU PRÓXIMO GRANDE FILME</label><font>NovaHero</font><textcolor>FFFFFFFF</textcolor></control>
-<control type="label"><left>105</left><top>370</top><width>750</width><height>130</height><label>Descubra histórias. Reviva seus favoritos. Tudo em sua biblioteca.</label><font>NovaInfo</font><textcolor>FFE6E6E6</textcolor><wrapmultiline>true</wrapmultiline></control>
-<control type="button" id="9010"><left>100</left><top>550</top><width>300</width><height>72</height><label>▶  Explorar filmes</label><onclick>ActivateWindow(Videos,MovieTitles,return)</onclick><onup>9000</onup><onright>9011</onright></control>
-<control type="button" id="9011"><left>420</left><top>550</top><width>300</width><height>72</height><label>＋  Minha biblioteca</label><onclick>ActivateWindow(Videos)</onclick><onleft>9010</onleft><onright>9010</onright><onup>9001</onup></control>
-<control type="label"><left>100</left><top>760</top><width>900</width><height>60</height><label>Continue assistindo</label><font>NovaTitle</font><textcolor>FFFFFFFF</textcolor></control>
-<control type="panel" id="9020"><left>100</left><top>835</top><width>1720</width><height>210</height><orientation>horizontal</orientation><itemgap>22</itemgap><content>recentlyplayedmovies</content>
-<itemlayout width="260" height="170"><control type="image"><left>0</left><top>0</top><width>260</width><height>170</height><texture>$INFO[ListItem.Art(poster)]</texture></control></itemlayout>
-<focusedlayout width="280" height="185"><control type="image"><left>0</left><top>0</top><width>280</width><height>185</height><texture>$INFO[ListItem.Art(poster)]</texture><bordertexture border="5">media/focus_border.png</bordertexture></control></focusedlayout><onup>9010</onup><ondown>9000</ondown></control>
-</controls></window>
+<window id="10000">
+  <defaultcontrol>9000</defaultcontrol>
+  <backgroundcolor>NovaBackground</backgroundcolor>
+  <controls>
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>media/background.png</texture></control>
+    <control type="image"><left>285</left><top>0</top><right>0</right><height>610</height><aspectratio>scale</aspectratio><texture>$INFO[Container(9020).ListItem.Art(fanart)]</texture><visible>!Container(9020).IsEmpty</visible></control>
+    <control type="image"><left>285</left><top>0</top><right>0</right><height>640</height><texture>media/hero_fade.png</texture></control>
+    <control type="image"><left>0</left><top>0</top><width>285</width><height>1080</height><texture colordiffuse="E6000000">media/button.png</texture></control>
+    <control type="image"><left>42</left><top>48</top><width>190</width><height>58</height><texture>media/logo.png</texture><aspectratio>keep</aspectratio></control>
+    <control type="label"><left>44</left><top>112</top><width>220</width><height>28</height><label>SEU ENTRETENIMENTO</label><font>NovaSmall</font><textcolor>NovaMuted</textcolor></control>
+
+    <control type="button" id="9000"><left>24</left><top>190</top><width>236</width><height>62</height><label>Início</label><font>NovaMenu</font><textcolor>NovaWhite</textcolor><focusedcolor>NovaWhite</focusedcolor><texturefocus colordiffuse="NovaFocus">media/button_focus.png</texturefocus><onup>9005</onup><ondown>9001</ondown><onright>9020</onright><onclick>ActivateWindow(Home)</onclick></control>
+    <control type="button" id="9001"><left>24</left><top>260</top><width>236</width><height>62</height><label>Filmes</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor><texturefocus colordiffuse="NovaFocus">media/button_focus.png</texturefocus><onup>9000</onup><ondown>9002</ondown><onright>9020</onright><onclick>ActivateWindow(Videos,MovieTitles,return)</onclick></control>
+    <control type="button" id="9002"><left>24</left><top>330</top><width>236</width><height>62</height><label>Séries</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor><texturefocus colordiffuse="NovaFocus">media/button_focus.png</texturefocus><onup>9001</onup><ondown>9003</ondown><onright>9020</onright><onclick>ActivateWindow(Videos,TVShowTitles,return)</onclick></control>
+    <control type="button" id="9003"><left>24</left><top>400</top><width>236</width><height>62</height><label>Minha lista</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor><texturefocus colordiffuse="NovaFocus">media/button_focus.png</texturefocus><onup>9002</onup><ondown>9004</ondown><onright>9020</onright><onclick>ActivateWindow(Favourites)</onclick></control>
+    <control type="button" id="9004"><left>24</left><top>470</top><width>236</width><height>62</height><label>Música</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor><texturefocus colordiffuse="NovaFocus">media/button_focus.png</texturefocus><onup>9003</onup><ondown>9005</ondown><onright>9020</onright><onclick>ActivateWindow(Music)</onclick></control>
+    <control type="button" id="9005"><left>24</left><top>540</top><width>236</width><height>62</height><label>Configurações</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor><texturefocus colordiffuse="NovaFocus">media/button_focus.png</texturefocus><onup>9004</onup><ondown>9000</ondown><onright>9020</onright><onclick>ActivateWindow(Settings,appearance)</onclick></control>
+
+    <control type="label"><left>350</left><top>72</top><width>780</width><height>38</height><label>DESTAQUE DA SUA BIBLIOTECA</label><font>NovaSmall</font><textcolor>NovaFocus</textcolor><visible>!Container(9020).IsEmpty</visible></control>
+    <control type="label"><left>348</left><top>118</top><width>1250</width><height>112</height><label>$INFO[Container(9020).ListItem.Title]</label><font>NovaHero</font><textcolor>NovaWhite</textcolor><scroll>true</scroll><visible>!Container(9020).IsEmpty</visible></control>
+    <control type="label"><left>352</left><top>242</top><width>980</width><height>40</height><label>$INFO[Container(9020).ListItem.Year]  •  $INFO[Container(9020).ListItem.Genre]  •  $INFO[Container(9020).ListItem.Rating]</label><font>NovaInfo</font><textcolor>NovaWhite</textcolor><visible>!Container(9020).IsEmpty</visible></control>
+    <control type="textbox"><left>352</left><top>296</top><width>910</width><height>118</height><label>$INFO[Container(9020).ListItem.Plot]</label><font>NovaInfo</font><textcolor>NovaWhite</textcolor><autoscroll>false</autoscroll><visible>!Container(9020).IsEmpty</visible></control>
+    <control type="button" id="9010"><left>350</left><top>438</top><width>260</width><height>66</height><label>▶  Assistir</label><font>NovaMenu</font><textcolor>NovaWhite</textcolor><focusedcolor>NovaWhite</focusedcolor><texturefocus colordiffuse="NovaFocus">media/button_focus.png</texturefocus><onclick>PlayMedia($INFO[Container(9020).ListItem.FileNameAndPath])</onclick><onleft>9000</onleft><onright>9011</onright><ondown>9020</ondown><visible>!Container(9020).IsEmpty</visible></control>
+    <control type="button" id="9011"><left>628</left><top>438</top><width>300</width><height>66</height><label>Mais informações</label><font>NovaMenu</font><textcolor>NovaWhite</textcolor><focusedcolor>NovaWhite</focusedcolor><texturefocus colordiffuse="NovaFocus">media/button_focus.png</texturefocus><onclick>Action(Info)</onclick><onleft>9010</onleft><onright>9020</onright><ondown>9020</ondown><visible>!Container(9020).IsEmpty</visible></control>
+    <control type="label"><left>350</left><top>155</top><width>1180</width><height>118</height><label>Sua próxima história começa aqui</label><font>NovaHero</font><textcolor>NovaWhite</textcolor><visible>Container(9020).IsEmpty</visible></control>
+    <control type="label"><left>352</left><top>288</top><width>980</width><height>94</height><label>Adicione seus filmes e séries à biblioteca do Kodi. As capas, sinopses e imagens do TMDb aparecerão aqui quando o provedor estiver configurado.</label><font>NovaInfo</font><textcolor>NovaMuted</textcolor><wrapmultiline>true</wrapmultiline><visible>Container(9020).IsEmpty</visible></control>
+
+    <control type="label"><left>350</left><top>586</top><width>900</width><height>42</height><label>Reproduzidos recentemente</label><font>NovaTitle</font><textcolor>NovaWhite</textcolor></control>
+    <control type="panel" id="9020">
+      <left>340</left><top>632</top><width>1540</width><height>202</height><orientation>horizontal</orientation><itemgap>14</itemgap><scrolltime>250</scrolltime>
+      <content>recentlyplayedmovies</content><onleft>9000</onleft><onup>9010</onup><ondown>9030</ondown>
+      <itemlayout width="190" height="195">
+        <control type="image"><left>10</left><top>0</top><width>150</width><height>166</height><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>keep</aspectratio></control>
+        <control type="label"><left>0</left><top>168</top><width>180</width><height>27</height><label>$INFO[ListItem.Title]</label><font>NovaSmall</font><textcolor>NovaMuted</textcolor><align>center</align><scroll>true</scroll></control>
+      </itemlayout>
+      <focusedlayout width="190" height="195">
+        <control type="image"><left>10</left><top>0</top><width>150</width><height>166</height><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>keep</aspectratio><bordertexture border="5">media/focus_border.png</bordertexture></control>
+        <control type="label"><left>0</left><top>168</top><width>180</width><height>27</height><label>$INFO[ListItem.Title]</label><font>NovaSmall</font><textcolor>NovaWhite</textcolor><align>center</align><scroll>true</scroll></control>
+      </focusedlayout>
+    </control>
+
+    <control type="label"><left>350</left><top>850</top><width>900</width><height>42</height><label>Filmes da sua biblioteca</label><font>NovaTitle</font><textcolor>NovaWhite</textcolor></control>
+    <control type="panel" id="9030">
+      <left>340</left><top>894</top><width>1540</width><height>184</height><orientation>horizontal</orientation><itemgap>14</itemgap><scrolltime>250</scrolltime>
+      <content sortby="rating" sortorder="descending" limit="16">movies</content><onleft>9000</onleft><onup>9020</onup><ondown>9020</ondown>
+      <itemlayout width="190" height="180">
+        <control type="image"><left>10</left><top>0</top><width>150</width><height>150</height><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>keep</aspectratio></control>
+        <control type="label"><left>0</left><top>152</top><width>180</width><height>27</height><label>$INFO[ListItem.Title]</label><font>NovaSmall</font><textcolor>NovaMuted</textcolor><align>center</align><scroll>true</scroll></control>
+      </itemlayout>
+      <focusedlayout width="190" height="180">
+        <control type="image"><left>10</left><top>0</top><width>150</width><height>150</height><texture>$INFO[ListItem.Art(poster)]</texture><aspectratio>keep</aspectratio><bordertexture border="5">media/focus_border.png</bordertexture></control>
+        <control type="label"><left>0</left><top>152</top><width>180</width><height>27</height><label>$INFO[ListItem.Title]</label><font>NovaSmall</font><textcolor>NovaWhite</textcolor><align>center</align><scroll>true</scroll></control>
+      </focusedlayout>
+    </control>
+  </controls>
+</window>

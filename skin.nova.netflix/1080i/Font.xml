@@ -1,1 +1,24 @@
-<?xml version="1.0" encoding="UTF-8"?><fonts><fontset id="Nova" unicode="true"><font><name>NovaSmall</name><filename>Arial.ttf</filename><size>22</size></font><font><name>NovaMenu</name><filename>Arial.ttf</filename><size>30</size></font><font><name>NovaInfo</name><filename>Arial.ttf</filename><size>36</size></font><font><name>NovaTitle</name><filename>Arial.ttf</filename><size>52</size></font><font><name>NovaHero</name><filename>Arial.ttf</filename><size>68</size></font></fontset></fonts>
+<?xml version="1.0" encoding="UTF-8"?>
+<fonts>
+  <fontset id="NOVA Roboto" unicode="true">
+    <font><name>NovaSmall</name><filename>Roboto-Thin.ttf</filename><size>22</size><style>lighten</style></font>
+    <font><name>NovaMenu</name><filename>Roboto-Thin.ttf</filename><size>29</size><style>lighten</style></font>
+    <font><name>NovaInfo</name><filename>Roboto-Thin.ttf</filename><size>32</size><style>lighten</style></font>
+    <font><name>NovaTitle</name><filename>Roboto-Thin.ttf</filename><size>46</size><style>lighten</style></font>
+    <font><name>NovaHero</name><filename>Roboto-Thin.ttf</filename><size>70</size><style>lighten</style></font>
+  </fontset>
+  <fontset id="NOVA Arial" unicode="true">
+    <font><name>NovaSmall</name><filename>arial.ttf</filename><size>22</size></font>
+    <font><name>NovaMenu</name><filename>arial.ttf</filename><size>29</size></font>
+    <font><name>NovaInfo</name><filename>arial.ttf</filename><size>32</size></font>
+    <font><name>NovaTitle</name><filename>arial.ttf</filename><size>46</size><style>bold</style></font>
+    <font><name>NovaHero</name><filename>arial.ttf</filename><size>70</size><style>bold</style></font>
+  </fontset>
+  <fontset id="NOVA Grande" unicode="true">
+    <font><name>NovaSmall</name><filename>arial.ttf</filename><size>26</size></font>
+    <font><name>NovaMenu</name><filename>arial.ttf</filename><size>33</size></font>
+    <font><name>NovaInfo</name><filename>arial.ttf</filename><size>37</size></font>
+    <font><name>NovaTitle</name><filename>arial.ttf</filename><size>54</size><style>bold</style></font>
+    <font><name>NovaHero</name><filename>arial.ttf</filename><size>78</size><style>bold</style></font>
+  </fontset>
+</fonts>
