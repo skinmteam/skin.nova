@@ -1,10 +1,10 @@
 NOVA 0.4.2 / Repository 1.0.7
 - Corrige os conjuntos de fontes: todos agora incluem a fonte obrigatória font13 definida na documentação oficial do Kodi.
-- Renomeia as janelas personalizadas para custom1110.xml e custom1111.xml, mantendo seus IDs 1110 e 1111 na faixa reservada do Kodi.
+- Renomeia as janelas personalizadas para custom11100.xml e custom11101.xml, usando os IDs 11100 e 11101 da faixa atual reservada no Kodi.
 - Implementa as janelas padrão MyVideoNav.xml e MyMusicNav.xml para que as telas de navegação de vídeos e música sejam carregadas pelo Kodi.
 - Remove telas órfãs com nomes não reconhecidos como janelas padrão (Movies.xml, TVShows.xml, Music.xml) e substitui a navegação de vídeos por uma tela única que respeita o caminho aberto.
 - Corrige a ação de perfil no cabeçalho e direciona para a janela de perfis do Kodi.
-- Reforça os testes para exigir font13 em cada conjunto e validar os nomes das janelas antes da criação do pacote.
+- Reforça os testes para exigir font13 em cada conjunto, validar os nomes das janelas, a faixa de IDs atual e os destinos de foco antes da criação do pacote.
 - Mantém o repositório 1.0.7 com metadados en_GB, hashes=md5, sidecars de checksum e validação de feed e URLs.
 
 NOVA 0.4.1
