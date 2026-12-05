@@ -1,6 +1,6 @@
 # NOVA — Skin de cinema para Kodi
 
-A NOVA é uma skin original com navegação de TV, destaque de mídia, categorias personalizadas e fileiras de biblioteca.
+A NOVA é uma skin original para Kodi 17 Krypton ou posterior, com navegação de TV, destaque de mídia, categorias personalizadas e fileiras de biblioteca.
 
 ## Instalação — um único ZIP
 
