@@ -16,6 +16,14 @@ O único ZIP que aparece na página principal é o instalador do repositório:
 6. A skin é instalada e atualizada pelo catálogo interno do repositório. Não instale um segundo ZIP da skin pela página principal.
 7. Para atualizar o catálogo depois de uma publicação, abra **Add-ons → Meus add-ons → Repositórios de add-ons → NOVA Repository**, abra o menu de contexto e selecione **Verificar atualizações**.
 
+### Se o repositório aparecer vazio (somente “..”)
+
+1. Volte ao navegador de add-ons e abra **Meus add-ons → Repositórios de add-ons → NOVA Repository**.
+2. Desative o repositório, feche o Kodi e abra novamente.
+3. Reative o NOVA Repository e escolha **Verificar atualizações**.
+4. Se continuar vazio, reinstale o instalador atualizado **repository.nova-1.0.8.zip** da origem NOVA. O catálogo foi ajustado para listar somente a skin instalada, sem a entrada do próprio repositório.
+5. No Android, se o Kodi mantiver a lista antiga, limpe apenas os caches temporários do Kodi (não apague a pasta addons nem os dados da biblioteca) e reinicie o aplicativo.
+
 ## Home
 
 O cabeçalho tem NOVA, Home, Filmes, Séries, Categorias, busca e a foto do perfil ativo do Kodi. A área de destaque usa a arte, o logo, o título, a data de estreia, o gênero, a sinopse e a avaliação do item em foco. As fileiras mostram o conteúdo que já existe na biblioteca Kodi.
