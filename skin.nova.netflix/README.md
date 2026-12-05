@@ -6,14 +6,15 @@ A NOVA é uma skin original com navegação de TV, destaque de mídia, categoria
 
 O único ZIP que aparece na página principal é o instalador do repositório:
 
-`repository.nova-1.0.6.zip`
+`repository.nova-1.0.7.zip`
 
 1. No Kodi, abra **Sistema → Gestor de arquivos → Adicionar origem**.
 2. Informe `https://skinmteam.github.io/skin.nova/` e dê o nome `NOVA`.
 3. Abra **Add-ons → Instalar de um arquivo ZIP → NOVA**.
-4. Instale `repository.nova-1.0.6.zip`.
+4. Instale `repository.nova-1.0.7.zip`.
 5. Depois abra **Add-ons → Instalar do repositório → NOVA Repository → Aparência → NOVA Netflix-style 0.4.1**.
 6. A skin é instalada e atualizada pelo catálogo interno do repositório. Não instale um segundo ZIP da skin pela página principal.
+7. Para atualizar o catálogo depois de uma publicação, abra **Add-ons → Meus add-ons → Repositórios de add-ons → NOVA Repository**, abra o menu de contexto e selecione **Verificar atualizações**.
 
 ## Home
 
