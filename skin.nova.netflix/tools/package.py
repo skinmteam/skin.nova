@@ -337,7 +337,7 @@ repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="
     <summary lang="en_GB">NOVA Repository for the NOVA Netflix-style Kodi skin</summary>
     <description lang="en_GB">Repository providing the NOVA Netflix-style skin and its updates for Kodi.</description>
     <summary lang="pt_BR">NOVA Repository</summary>
-    <description lang="pt_BR">Repositório da skin NOVA Netflix-style para Kodi 16 Jarvis ou posterior.</description>
+    <description lang="pt_BR">Repositório da skin NOVA Netflix-style para Kodi 17 Krypton ou posterior.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
     <website>https://github.com/skinmteam/skin.nova</website>
