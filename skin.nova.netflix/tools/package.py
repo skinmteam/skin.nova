@@ -13,8 +13,8 @@ SITE = REPO_ROOT / "site"
 WORK = SITE / ".build"
 ADDON_ID = "skin.nova.netflix"
 REPOSITORY_ID = "repository.nova"
-SKIN_VERSION_EXPECTED = "0.4.2"
-REPOSITORY_VERSION = "1.0.7"
+SKIN_VERSION_EXPECTED = "0.4.3"
+REPOSITORY_VERSION = "1.0.8"
 BASE_URL = "https://skinmteam.github.io/skin.nova/skin.nova.netflix/repository.nova/"
 
 
@@ -65,8 +65,8 @@ def verify_addon_zip(package: Path, addon_id: str, version: str) -> None:
         if addon_id == ADDON_ID:
             required_files = (
                 f"{addon_id}/1080i/Home.xml",
-                f"{addon_id}/1080i/custom11100.xml",
-                f"{addon_id}/1080i/custom11101.xml",
+                f"{addon_id}/1080i/custom1100.xml",
+                f"{addon_id}/1080i/custom1101.xml",
                 f"{addon_id}/1080i/MyVideoNav.xml",
                 f"{addon_id}/1080i/MyMusicNav.xml",
                 f"{addon_id}/1080i/Font.xml",
@@ -193,8 +193,8 @@ for required in (
 ):
     require(required in home, f"Home is missing expected feature: {required}")
 
-category_window = (ROOT / "1080i/custom11100.xml").read_text(encoding="utf-8")
-for required in ("<window id=\"11100\">", "Skin.SetString(NovaCategory1Name)", "Skin.SetPath(NovaCategory1Path)",
+category_window = (ROOT / "1080i/custom1100.xml").read_text(encoding="utf-8")
+for required in ("<window id=\"1100\">", "Skin.SetString(NovaCategory1Name)", "Skin.SetPath(NovaCategory1Path)",
                  "Skin.Reset(NovaCategory6Name)", "Skin.Reset(NovaCategory6Path)"):
     require(required in category_window, f"Custom category manager is missing: {required}")
 includes_window = (ROOT / "1080i/Includes.xml").read_text(encoding="utf-8")
@@ -210,9 +210,9 @@ category_default = category_root.findtext("defaultcontrol")
 category_control_ids = {node.attrib.get("id") for node in category_root.findall(".//control")}
 require(category_default in category_control_ids,
         f"Category manager default focus {category_default!r} does not exist")
-settings_window = (ROOT / "1080i/custom11101.xml").read_text(encoding="utf-8")
-require('<window id="11101">' in settings_window,
-        "NOVA appearance window must be custom11101.xml with window ID 11101")
+settings_window = (ROOT / "1080i/custom1101.xml").read_text(encoding="utf-8")
+require('<window id="1101">' in settings_window,
+        "NOVA appearance window must be custom1101.xml with window ID 1101")
 settings_root = ET.fromstring(settings_window)
 settings_default = settings_root.findtext("defaultcontrol")
 settings_control_ids = {node.attrib.get("id") for node in settings_root.findall(".//control")}
@@ -267,7 +267,7 @@ repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="
       <info compressed="false">{BASE_URL}addons.xml</info>
       <checksum>{BASE_URL}addons.xml.md5</checksum>
       <datadir zip="true">{BASE_URL}</datadir>
-      <hashes>md5</hashes>
+      <hashes>false</hashes>
       <artdir>{BASE_URL}</artdir>
     </dir>
   </extension>
