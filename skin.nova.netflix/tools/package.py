@@ -316,7 +316,6 @@ repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="
       <checksum>{BASE_URL}addons.xml.md5</checksum>
       <datadir zip="true">{BASE_URL}</datadir>
       <hashes>false</hashes>
-      <artdir>{BASE_URL}</artdir>
     </dir>
   </extension>
   <extension point="xbmc.addon.metadata">
