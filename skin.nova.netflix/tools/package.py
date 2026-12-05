@@ -366,11 +366,11 @@ repository_zip_in_datadir = repository_folder / repository_zip_name
 shutil.copy2(repository_zip, repository_zip_in_datadir)
 shutil.copy2(Path(str(repository_zip) + ".md5"), Path(str(repository_zip_in_datadir) + ".md5"))
 
-# Kodi repository master feed contains both the repository and the skin.
-repository_manifest = ET.parse(repository_folder / "addon.xml").getroot()
+# The bootstrap repository ZIP is installed separately. The remote
+# catalog contains only the actual skin add-on, avoiding a self-entry in
+# Kodi's category browser.
 skin_manifest = ET.parse(ROOT / "addon.xml").getroot()
 addons = ET.Element("addons")
-addons.append(repository_manifest)
 addons.append(skin_manifest)
 ET.indent(addons, space="  ")
 addons_path = repository_data / "addons.xml"
@@ -418,9 +418,8 @@ require({path.name for path in SITE.glob("*.zip")} == {repository_zip_name},
 feed_root = ET.parse(addons_path).getroot()
 feed_versions = {node.attrib.get("id"): node.attrib.get("version")
                  for node in feed_root.findall("addon")}
-require(feed_versions.get(ADDON_ID) == skin_version, "Skin missing from addons.xml")
-require(feed_versions.get(REPOSITORY_ID) == REPOSITORY_VERSION,
-        "Repository missing from addons.xml")
+require(feed_versions == {ADDON_ID: skin_version},
+        f"Repository catalog must contain only the installable skin, got {feed_versions}")
 for feed_addon in feed_root.findall("addon"):
     feed_metadata = feed_addon.find("extension[@point='xbmc.addon.metadata']")
     require(feed_metadata is not None,
