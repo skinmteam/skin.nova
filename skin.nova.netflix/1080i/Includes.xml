@@ -7,31 +7,31 @@
     </control>
     <control type="button" id="9000">
       <left>300</left><top>25</top><width>125</width><height>58</height>
-      <label>Home</label><font>NovaMenu</font><textcolor>NovaWhite</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <label>$LOCALIZE[31000]</label><font>NovaMenu</font><textcolor>NovaWhite</textcolor><focusedcolor>NovaWhite</focusedcolor>
       <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
       <onclick>ActivateWindow(Home)</onclick><onleft>9003</onleft><onright>9001</onright>
     </control>
     <control type="button" id="9001">
       <left>435</left><top>25</top><width>145</width><height>58</height>
-      <label>Filmes</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <label>$LOCALIZE[31011]</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor>
       <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
       <onclick>ActivateWindow(Videos,videodb://movies/titles/,return)</onclick><onleft>9000</onleft><onright>9002</onright>
     </control>
     <control type="button" id="9002">
       <left>590</left><top>25</top><width>145</width><height>58</height>
-      <label>Séries</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <label>$LOCALIZE[31012]</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor>
       <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
       <onclick>ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick><onleft>9001</onleft><onright>9003</onright>
     </control>
     <control type="button" id="9003">
       <left>745</left><top>25</top><width>190</width><height>58</height>
-      <label>Categorias</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <label>$LOCALIZE[31017]</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor>
       <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
       <onclick>ActivateWindow(1100)</onclick><onleft>9002</onleft><onright>9004</onright>
     </control>
     <control type="button" id="9004">
       <left>1540</left><top>25</top><width>130</width><height>58</height>
-      <label>⌕ Buscar</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <label>$LOCALIZE[31018]</label><font>NovaMenu</font><textcolor>NovaMuted</textcolor><focusedcolor>NovaWhite</focusedcolor>
       <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
       <onclick>VideoLibrary.Search</onclick><onleft>9003</onleft><onright>9005</onright>
     </control>
