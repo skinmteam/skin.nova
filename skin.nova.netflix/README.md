@@ -6,14 +6,14 @@ A NOVA é uma skin original com navegação de TV, destaque de mídia, categoria
 
 O único ZIP que aparece na página principal é o instalador do repositório:
 
-`repository.nova-1.0.8.zip`
+`repository.nova-1.0.9.zip`
 
 1. No Kodi, abra **Sistema → Gestor de arquivos → Adicionar origem**.
 2. Informe `https://skinmteam.github.io/skin.nova/` e dê o nome `NOVA`.
 3. Abra **Add-ons → Instalar de um arquivo ZIP → NOVA**.
-4. Instale `repository.nova-1.0.8.zip`.
-5. Abra **Add-ons → Instalar do repositório → NOVA Repository → Olhar e sentir → NOVA Netflix-style 0.4.3**.
-6. A skin é instalada e atualizada pelo catálogo interno do repositório. Não instale um segundo ZIP da skin pela página principal.
+4. Instale `repository.nova-1.0.9.zip`.
+5. Abra **Add-ons → Instalar do repositório → NOVA Repository → Olhar e sentir → NOVA Netflix-style 0.4.4**.
+6. A skin é listada pelo catálogo https://skinmteam.github.io/skin.nova/addons.xml. O ZIP fica em /skin.nova.netflix/ e não aparece como segundo ZIP na página principal.
 7. Para atualizar o catálogo depois de uma publicação, abra **Add-ons → Meus add-ons → Repositórios de add-ons → NOVA Repository**, abra o menu de contexto e selecione **Verificar atualizações**.
 
 ### Se o repositório aparecer vazio (somente “..”)
@@ -21,7 +21,7 @@ O único ZIP que aparece na página principal é o instalador do repositório:
 1. Volte ao navegador de add-ons e abra **Meus add-ons → Repositórios de add-ons → NOVA Repository**.
 2. Desative o repositório, feche o Kodi e abra novamente.
 3. Reative o NOVA Repository e escolha **Verificar atualizações**.
-4. Se continuar vazio, reinstale o instalador atualizado **repository.nova-1.0.8.zip** da origem NOVA. O catálogo foi ajustado para listar somente a skin instalada, sem a entrada do próprio repositório.
+4. Se continuar vazio, reinstale o instalador atualizado **repository.nova-1.0.9.zip** da origem NOVA. O catálogo foi ajustado para listar somente a skin instalada, sem a entrada do próprio repositório.
 5. No Android, se o Kodi mantiver a lista antiga, limpe apenas os caches temporários do Kodi (não apague a pasta addons nem os dados da biblioteca) e reinicie o aplicativo.
 
 ## Home
@@ -30,7 +30,7 @@ O cabeçalho tem NOVA, Home, Filmes, Séries, Categorias, busca e a foto do perf
 
 ## Janelas e navegação Kodi
 
-A skin usa as janelas padrão do Kodi para Home, vídeos, música, configurações, tela de reprodução e OSD. As janelas personalizadas de categorias e aparência seguem o padrão `custom1100.xml` e `custom1101.xml`, com IDs próprios na faixa 1100–1199 reservada para janelas adicionais nas versões atuais do Kodi.
+A skin usa as janelas padrão do Kodi para Home, vídeos, música, configurações, tela de reprodução e OSD. As janelas personalizadas de categorias e aparência seguem o padrão `custom11100.xml` e `custom11101.xml`, com IDs próprios na faixa 11100–11199 reservada para janelas adicionais nas versões atuais do Kodi.
 
 ## TMDb
 
