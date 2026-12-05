@@ -27,9 +27,19 @@ def md5(path: Path) -> str:
     return hashlib.md5(path.read_bytes()).hexdigest()
 
 
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def write_md5(path: Path) -> Path:
     checksum = Path(str(path) + ".md5")
     checksum.write_text(md5(path), encoding="ascii")
+    return checksum
+
+
+def write_sha256(path: Path) -> Path:
+    checksum = Path(str(path) + ".sha256")
+    checksum.write_text(sha256(path), encoding="ascii")
     return checksum
 
 
@@ -86,7 +96,11 @@ def verify_addon_zip(package: Path, addon_id: str, version: str) -> None:
     require(checksum.is_file(), f"{package.name}: missing MD5")
     require(checksum.read_text(encoding="ascii").strip() == md5(package),
             f"{package.name}: MD5 mismatch")
-    print(f"ZIP OK + MD5 OK: {package.name}")
+    sha_checksum = Path(str(package) + ".sha256")
+    require(sha_checksum.is_file(), f"{package.name}: missing SHA-256 sidecar")
+    require(sha_checksum.read_text(encoding="ascii").strip() == sha256(package),
+            f"{package.name}: SHA-256 mismatch")
+    print(f"ZIP OK + MD5 + SHA-256 OK: {package.name}")
 
 
 # Start with a clean website. The only ZIP in its root is the repository
@@ -291,6 +305,7 @@ with zipfile.ZipFile(skin_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as ar
             (PurePosixPath(ADDON_ID) / PurePosixPath(relative.as_posix())).as_posix(),
         )
 write_md5(skin_zip)
+write_sha256(skin_zip)
 verify_addon_zip(skin_zip, ADDON_ID, skin_version)
 
 # Place the skin ZIP in the standard Kodi repository datadir structure:
@@ -300,6 +315,7 @@ skin_data = repository_data / ADDON_ID
 skin_data.mkdir(parents=True, exist_ok=True)
 shutil.copy2(skin_zip, skin_data / skin_zip.name)
 shutil.copy2(Path(str(skin_zip) + ".md5"), Path(str(skin_data / skin_zip.name) + ".md5"))
+shutil.copy2(Path(str(skin_zip) + ".sha256"), Path(str(skin_data / skin_zip.name) + ".sha256"))
 for name in ("icon.png", "fanart.jpg"):
     shutil.copy2(ROOT / name, skin_data / name)
 changelog = ROOT / "changelog.txt"
@@ -315,7 +331,7 @@ repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="
       <info compressed="false">{BASE_URL}addons.xml</info>
       <checksum>{BASE_URL}addons.xml.md5</checksum>
       <datadir zip="true">{BASE_URL}</datadir>
-      <hashes>false</hashes>
+      <hashes>sha256</hashes>
     </dir>
   </extension>
   <extension point="xbmc.addon.metadata">
@@ -350,8 +366,8 @@ require(repository_dir.findtext("checksum") == f"{BASE_URL}addons.xml.md5",
         "Repository checksum URL does not point to the generated checksum")
 require(repository_dir.findtext("datadir") == BASE_URL,
         "Repository datadir does not match the package layout")
-require(repository_dir.findtext("hashes") == "false",
-        "Repository must not rely on package hash headers from static hosting")
+require(repository_dir.findtext("hashes") == "sha256",
+        "Repository must use supported SHA-256 package hashes with static sidecars")
 for name in ("icon.png", "fanart.jpg"):
     shutil.copy2(ROOT / name, repository_folder / name)
 
@@ -359,11 +375,13 @@ repository_zip_name = f"{REPOSITORY_ID}-{REPOSITORY_VERSION}.zip"
 repository_zip = SITE / repository_zip_name
 zip_addon_folder(repository_folder, repository_zip, REPOSITORY_ID)
 write_md5(repository_zip)
+write_sha256(repository_zip)
 verify_addon_zip(repository_zip, REPOSITORY_ID, REPOSITORY_VERSION)
 
 repository_zip_in_datadir = repository_folder / repository_zip_name
 shutil.copy2(repository_zip, repository_zip_in_datadir)
 shutil.copy2(Path(str(repository_zip) + ".md5"), Path(str(repository_zip_in_datadir) + ".md5"))
+shutil.copy2(Path(str(repository_zip) + ".sha256"), Path(str(repository_zip_in_datadir) + ".sha256"))
 
 # The bootstrap repository ZIP is installed separately. The remote
 # catalog contains only the actual skin add-on, avoiding a self-entry in
