@@ -11,15 +11,14 @@ REPO_ROOT = ROOT.parent
 SITE = REPO_ROOT / "site"
 ADDON_ID = "skin.nova.netflix"
 REPOSITORY_ID = "repository.nova"
-REPOSITORY_VERSION = "1.0.2"
+REPOSITORY_VERSION = "1.0.3"
 BASE_URL = "https://skinmteam.github.io/skin.nova/skin.nova.netflix/repository.nova/"
 
-# A clean site build prevents links to old, superseded ZIPs from surviving.
+# Always start with a clean site, so retired ZIPs cannot remain in the listing.
 if SITE.exists():
     shutil.rmtree(SITE)
 SITE.mkdir(parents=True)
 
-# Validate image files before packaging.
 for asset in (ROOT / "icon.png", ROOT / "fanart.jpg"):
     with Image.open(asset) as image:
         image.verify()
@@ -34,6 +33,9 @@ if "default" in skin_extension.attrib:
     raise SystemExit("Kodi skin extension does not accept the 'default' attribute")
 if skin_extension.attrib.get("defaultresolution") != "1080i":
     raise SystemExit("Skin must use its actual 1080i resolution folder")
+gui_import = skin_manifest.find("requires/import[@addon='xbmc.gui']")
+if gui_import is None or gui_import.attrib.get("version") != "5.14.0":
+    raise SystemExit("This compatibility release must require xbmc.gui 5.14.0 (Kodi Leia ABI)")
 if not (ROOT / "language/resource.language.en_gb/strings.po").is_file():
     raise SystemExit("Kodi skin must include the default en_GB language strings")
 with Image.open(ROOT / "icon.png") as icon:
@@ -41,22 +43,28 @@ with Image.open(ROOT / "icon.png") as icon:
         raise SystemExit(f"Kodi add-on icon must be 256x256 or 512x512, got {icon.size}")
 SKIN_VERSION = skin_manifest.attrib["version"]
 
+
 def md5(path: Path) -> str:
     return hashlib.md5(path.read_bytes()).hexdigest()
+
 
 def write_md5(path: Path) -> Path:
     checksum = Path(str(path) + ".md5")
     checksum.write_text(md5(path), encoding="ascii")
     return checksum
 
+
 def zip_addon_folder(source_folder: Path, destination: Path, addon_id: str) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as archive:
         for file in sorted(source_folder.rglob("*")):
-            if not file.is_file():
-                continue
-            relative = file.relative_to(source_folder)
-            archive.write(file, (PurePosixPath(addon_id) / PurePosixPath(relative.as_posix())).as_posix())
+            if file.is_file():
+                relative = file.relative_to(source_folder)
+                archive.write(
+                    file,
+                    (PurePosixPath(addon_id) / PurePosixPath(relative.as_posix())).as_posix(),
+                )
+
 
 def verify_addon_zip(package: Path, addon_id: str, version: str) -> None:
     if not package.is_file():
@@ -68,7 +76,7 @@ def verify_addon_zip(package: Path, addon_id: str, version: str) -> None:
         files = [name for name in archive.namelist() if not name.endswith("/")]
         roots = {PurePosixPath(name).parts[0] for name in files}
         if roots != {addon_id}:
-            raise SystemExit(f"{package.name}: expected only {addon_id}/ at ZIP root; found {roots}")
+            raise SystemExit(f"{package.name}: wrong top-level folder: {roots}")
         manifest_path = f"{addon_id}/addon.xml"
         if manifest_path not in files:
             raise SystemExit(f"{package.name}: missing {manifest_path}")
@@ -76,7 +84,7 @@ def verify_addon_zip(package: Path, addon_id: str, version: str) -> None:
         if manifest.attrib.get("id") != addon_id:
             raise SystemExit(f"{package.name}: wrong add-on ID")
         if manifest.attrib.get("version") != version:
-            raise SystemExit(f"{package.name}: package version does not match addon.xml")
+            raise SystemExit(f"{package.name}: version does not match addon.xml")
         for name in files:
             if name.lower().endswith(".xml"):
                 ET.fromstring(archive.read(name))
@@ -84,11 +92,10 @@ def verify_addon_zip(package: Path, addon_id: str, version: str) -> None:
         raise SystemExit(f"{package.name}: MD5 mismatch")
     print(f"ZIP and MD5 OK: {package.name}")
 
-# 1. Build the actual skin ZIP. Keep build tools and documentation out of the
-# installed Kodi add-on; the archive contains only the skin runtime files.
+
+# Build the complete skin ZIP in the top-level Pages folder.
 skin_zip_name = f"{ADDON_ID}-{SKIN_VERSION}.zip"
 skin_zip = SITE / skin_zip_name
-skin_zip.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(skin_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as archive:
     for file in sorted(ROOT.rglob("*")):
         if not file.is_file():
@@ -100,8 +107,8 @@ with zipfile.ZipFile(skin_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as ar
 write_md5(skin_zip)
 verify_addon_zip(skin_zip, ADDON_ID, SKIN_VERSION)
 
-# 2. Build the repository data directory Kodi will read after installing the
-# bootstrap ZIP. Kodi expects datadir/addon.id/addon.id-version.zip.
+# Build the Kodi repository's datadir structure:
+# datadir/addon.id/addon.id-version.zip
 repository_data = SITE / ADDON_ID / "repository.nova"
 skin_data = repository_data / ADDON_ID
 skin_data.mkdir(parents=True, exist_ok=True)
@@ -113,8 +120,8 @@ changelog = ROOT / "changelog.txt"
 if changelog.exists():
     shutil.copy2(changelog, skin_data / f"changelog-{SKIN_VERSION}.txt")
 
-# 3. Create a valid Kodi repository add-on manifest. The <requires> element is
-# a child of <addon>, and the repository extension contains a <dir> block.
+# Valid Kodi repository manifest. <requires> belongs under <addon>, outside
+# the repository extension; the extension itself wraps one <dir> block.
 repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="{REPOSITORY_ID}" name="Nova Repository" version="{REPOSITORY_VERSION}" provider-name="skinmteam">
   <requires>
@@ -130,7 +137,7 @@ repository_manifest_text = f"""<?xml version="1.0" encoding="UTF-8" standalone="
   </extension>
   <extension point="xbmc.addon.metadata">
     <summary lang="pt_BR">Repositório Nova para Kodi</summary>
-    <description lang="pt_BR">Distribui e atualiza a skin Nova Netflix-style para Kodi.</description>
+    <description lang="pt_BR">Distribui e atualiza a skin Nova Netflix-style para Kodi 18 Leia ou posterior.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
     <website>https://github.com/skinmteam/skin.nova</website>
@@ -148,8 +155,6 @@ repository_folder.mkdir(parents=True, exist_ok=True)
 for name in ("icon.png", "fanart.jpg"):
     shutil.copy2(ROOT / name, repository_folder / name)
 
-# 4. Create the real bootstrap repository ZIP and put its versioned package
-# inside the repository datadir as well.
 repository_zip_name = f"{REPOSITORY_ID}-{REPOSITORY_VERSION}.zip"
 repository_zip = SITE / repository_zip_name
 zip_addon_folder(repository_folder, repository_zip, REPOSITORY_ID)
@@ -161,8 +166,7 @@ shutil.copy2(repository_zip, repository_zip_in_datadir)
 shutil.copy2(Path(str(repository_zip) + ".md5"),
              Path(str(repository_zip_in_datadir) + ".md5"))
 
-# 5. Publish both add-ons in the Kodi master feed so the repository itself
-# and the skin can receive normal in-app updates.
+# The master feed advertises the repository itself and the skin.
 repository_manifest = ET.parse(repository_folder / "addon.xml").getroot()
 skin_manifest = ET.parse(ROOT / "addon.xml").getroot()
 addons = ET.Element("addons")
@@ -176,32 +180,25 @@ addons_path.write_bytes(addons_bytes)
     hashlib.md5(addons_bytes).hexdigest(), encoding="ascii"
 )
 
-# 6. Mirror add-on assets in the repository's standard datadir paths.
-shutil.copy2(ROOT / "icon.png", repository_data / "icon.png")
-shutil.copy2(ROOT / "fanart.jpg", repository_data / "fanart.jpg")
+for name in ("icon.png", "fanart.jpg"):
+    shutil.copy2(ROOT / name, repository_data / name)
 
-# 7. IMPORTANT: Kodi's HTTPDirectory parser only accepts anchors whose visible
-# label matches their href. Put real ZIPs directly in the site root and use
-# identical names in href/text. A mismatched label causes Kodi to show 0/0.
-index_html = f"""<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nova Kodi Downloads</title>
-</head>
+# Kodi's HTTPDirectory parser matches an item only when the link text matches
+# the href path. Use an Apache-style directory index with exact matching names.
+index_html = f"""<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+<head><title>Index of /</title></head>
 <body>
-  <h1>Nova Kodi Downloads</h1>
-  <ul>
-    <li><a href="{repository_zip_name}">{repository_zip_name}</a></li>
-    <li><a href="{skin_zip_name}">{skin_zip_name}</a></li>
-  </ul>
+<h1>Index of /</h1>
+<ul>
+<li><a href="{repository_zip_name}">{repository_zip_name}</a></li>
+<li><a href="{skin_zip_name}">{skin_zip_name}</a></li>
+</ul>
 </body>
 </html>
 """
 (SITE / "index.html").write_text(index_html, encoding="utf-8")
 
-# Verify the page using Kodi HTTPDirectory's link-matching rule.
 kodi_anchor = re.compile(
     r'<a href="([^"]*)"[^>]*>\s*(.*?)\s*</a>(.+?)(?=<a|</tr|$)',
     re.IGNORECASE | re.DOTALL,
@@ -212,38 +209,35 @@ for href, label, _metadata in matches:
     href = href.strip()
     label = re.sub(r"\s+", " ", label).strip()
     if href != label:
-        raise SystemExit(f"Kodi will ignore this link: href={href!r}, label={label!r}")
+        raise SystemExit(f"Kodi ignores link with mismatched label: {href!r} != {label!r}")
     target = SITE / href
     if not target.is_file() or target.suffix.lower() != ".zip":
-        raise SystemExit(f"Kodi source link does not point to a real ZIP: {href}")
+        raise SystemExit(f"Kodi link is not a real ZIP file: {href}")
     visible_files.append(href)
 
-expected_root_zips = {repository_zip_name, skin_zip_name}
-if set(visible_files) != expected_root_zips:
-    raise SystemExit(
-        f"Kodi root directory must show exactly the two real ZIPs: {expected_root_zips}; "
-        f"found {visible_files}"
-    )
+expected = {repository_zip_name, skin_zip_name}
+if set(visible_files) != expected or len(visible_files) != 2:
+    raise SystemExit(f"Expected exactly two Kodi-readable ZIP links; got {visible_files}")
 
-# Verify catalog, URL fields and package placement.
 feed_root = ET.parse(addons_path).getroot()
-feed_versions = {a.attrib.get("id"): a.attrib.get("version") for a in feed_root.findall("addon")}
+feed_versions = {addon.attrib.get("id"): addon.attrib.get("version")
+                 for addon in feed_root.findall("addon")}
 if feed_versions.get(REPOSITORY_ID) != REPOSITORY_VERSION:
-    raise SystemExit("Repository version is missing or incorrect in addons.xml")
+    raise SystemExit("Repository version is missing or wrong in addons.xml")
 if feed_versions.get(ADDON_ID) != SKIN_VERSION:
-    raise SystemExit("Skin version is missing or incorrect in addons.xml")
-if hashlib.md5(addons_path.read_bytes()).hexdigest() != (repository_data / "addons.xml.md5").read_text(encoding="ascii").strip():
+    raise SystemExit("Skin version is missing or wrong in addons.xml")
+if hashlib.md5(addons_path.read_bytes()).hexdigest() != (
+    repository_data / "addons.xml.md5"
+).read_text(encoding="ascii").strip():
     raise SystemExit("addons.xml MD5 mismatch")
-if not (skin_data / skin_zip.name).is_file():
-    raise SystemExit("Versioned skin ZIP is missing from the repository datadir")
-if not (repository_folder / repository_zip_name).is_file():
-    raise SystemExit("Versioned repository ZIP is missing from the repository datadir")
 
-# Check all XML files created for the deployed site.
+verify_addon_zip(skin_data / skin_zip.name, ADDON_ID, SKIN_VERSION)
+verify_addon_zip(repository_folder / repository_zip_name, REPOSITORY_ID, REPOSITORY_VERSION)
+
 for xml_file in SITE.rglob("*.xml"):
     ET.parse(xml_file)
 
-print("Kodi source page OK: both ZIP links are parseable and files exist at the site root.")
-print(f"Published repository ZIP: {SITE / repository_zip_name}")
-print(f"Published skin ZIP: {SITE / skin_zip_name}")
-print(f"Kodi repository feed: {addons_path}")
+print("Kodi HTTP directory listing OK: two matching links point to real ZIP files.")
+print(f"Repository ZIP: {repository_zip}")
+print(f"Skin ZIP: {skin_zip}")
+print(f"Kodi feed: {addons_path}")
