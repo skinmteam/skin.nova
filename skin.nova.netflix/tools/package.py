@@ -65,8 +65,8 @@ def verify_addon_zip(package: Path, addon_id: str, version: str) -> None:
         if addon_id == ADDON_ID:
             required_files = (
                 f"{addon_id}/1080i/Home.xml",
-                f"{addon_id}/1080i/custom1110.xml",
-                f"{addon_id}/1080i/custom1111.xml",
+                f"{addon_id}/1080i/custom11100.xml",
+                f"{addon_id}/1080i/custom11101.xml",
                 f"{addon_id}/1080i/MyVideoNav.xml",
                 f"{addon_id}/1080i/MyMusicNav.xml",
                 f"{addon_id}/1080i/Font.xml",
@@ -193,8 +193,8 @@ for required in (
 ):
     require(required in home, f"Home is missing expected feature: {required}")
 
-category_window = (ROOT / "1080i/custom1110.xml").read_text(encoding="utf-8")
-for required in ("<window id=\"1110\">", "Skin.SetString(NovaCategory1Name)", "Skin.SetPath(NovaCategory1Path)",
+category_window = (ROOT / "1080i/custom11100.xml").read_text(encoding="utf-8")
+for required in ("<window id=\"11100\">", "Skin.SetString(NovaCategory1Name)", "Skin.SetPath(NovaCategory1Path)",
                  "Skin.Reset(NovaCategory6Name)", "Skin.Reset(NovaCategory6Path)"):
     require(required in category_window, f"Custom category manager is missing: {required}")
 includes_window = (ROOT / "1080i/Includes.xml").read_text(encoding="utf-8")
@@ -210,9 +210,9 @@ category_default = category_root.findtext("defaultcontrol")
 category_control_ids = {node.attrib.get("id") for node in category_root.findall(".//control")}
 require(category_default in category_control_ids,
         f"Category manager default focus {category_default!r} does not exist")
-settings_window = (ROOT / "1080i/custom1111.xml").read_text(encoding="utf-8")
-require('<window id="1111">' in settings_window,
-        "NOVA appearance window must be custom1111.xml with window ID 1111")
+settings_window = (ROOT / "1080i/custom11101.xml").read_text(encoding="utf-8")
+require('<window id="11101">' in settings_window,
+        "NOVA appearance window must be custom11101.xml with window ID 11101")
 settings_root = ET.fromstring(settings_window)
 settings_default = settings_root.findtext("defaultcontrol")
 settings_control_ids = {node.attrib.get("id") for node in settings_root.findall(".//control")}
@@ -224,7 +224,7 @@ require('<window id="videos">' in video_window and "<content" in video_window,
 music_window = (ROOT / "1080i/MyMusicNav.xml").read_text(encoding="utf-8")
 require('<window id="music">' in music_window and "<content" in music_window,
         "Kodi music navigation window is missing its standard definition")
-for obsolete_window in ("CustomCategories.xml", "NovaSettings.xml", "Movies.xml", "TVShows.xml", "Music.xml"):
+for obsolete_window in ("CustomCategories.xml", "NovaSettings.xml", "Movies.xml", "TVShows.xml", "Music.xml", "custom1110.xml", "custom1111.xml"):
     require(not (ROOT / "1080i" / obsolete_window).exists(),
             f"Obsolete, non-standard window file remains: {obsolete_window}")
 
