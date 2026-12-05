@@ -13,8 +13,8 @@ SITE = REPO_ROOT / "site"
 WORK = SITE / ".build"
 ADDON_ID = "skin.nova.netflix"
 REPOSITORY_ID = "repository.nova"
-SKIN_VERSION_EXPECTED = "0.4.0"
-REPOSITORY_VERSION = "1.0.5"
+SKIN_VERSION_EXPECTED = "0.4.1"
+REPOSITORY_VERSION = "1.0.6"
 BASE_URL = "https://skinmteam.github.io/skin.nova/skin.nova.netflix/repository.nova/"
 
 
@@ -110,6 +110,24 @@ require(skin_extension.attrib.get("defaultresolution") == "1080i",
         "Skin must target its existing 1080i folder")
 require("default" not in skin_extension.attrib,
         "Remove invalid default attribute from xbmc.gui.skin")
+skin_resolutions = skin_extension.findall("res")
+require(len(skin_resolutions) == 1,
+        "Skin must declare exactly one Kodi resolution in xbmc.gui.skin")
+default_res = skin_resolutions[0]
+require(
+    default_res.attrib.get("width") == "1920"
+    and default_res.attrib.get("height") == "1080"
+    and default_res.attrib.get("aspect") == "16:9"
+    and default_res.attrib.get("default") == "true"
+    and default_res.attrib.get("folder") == "1080i",
+    "Skin must declare 1920x1080 16:9 default resolution in the 1080i folder",
+)
+metadata_extension = skin_manifest.find("extension[@point='xbmc.addon.metadata']")
+require(metadata_extension is not None, "Skin metadata extension is missing")
+require(metadata_extension.find("summary[@lang='en_GB']") is not None,
+        "Skin must include an en_GB summary")
+require(metadata_extension.find("description[@lang='en_GB']") is not None,
+        "Skin must include an en_GB description")
 gui_import = skin_manifest.find("requires/import[@addon='xbmc.gui']")
 require(gui_import is not None and gui_import.attrib.get("version") == "5.14.0",
         "NOVA must keep the validated Kodi Leia+ xbmc.gui ABI")
