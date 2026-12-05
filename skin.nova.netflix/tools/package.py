@@ -13,7 +13,7 @@ SITE = REPO_ROOT / "site"
 WORK = SITE / ".build"
 ADDON_ID = "skin.nova.netflix"
 REPOSITORY_ID = "repository.nova"
-SKIN_VERSION_EXPECTED = "0.4.1"
+SKIN_VERSION_EXPECTED = "0.4.2"
 REPOSITORY_VERSION = "1.0.7"
 BASE_URL = "https://skinmteam.github.io/skin.nova/skin.nova.netflix/repository.nova/"
 
@@ -65,7 +65,10 @@ def verify_addon_zip(package: Path, addon_id: str, version: str) -> None:
         if addon_id == ADDON_ID:
             required_files = (
                 f"{addon_id}/1080i/Home.xml",
-                f"{addon_id}/1080i/CustomCategories.xml",
+                f"{addon_id}/1080i/custom1110.xml",
+                f"{addon_id}/1080i/custom1111.xml",
+                f"{addon_id}/1080i/MyVideoNav.xml",
+                f"{addon_id}/1080i/MyMusicNav.xml",
                 f"{addon_id}/1080i/Font.xml",
                 f"{addon_id}/fonts/Roboto-Thin.ttf",
                 f"{addon_id}/media/profile.png",
@@ -149,8 +152,8 @@ for entry in font_root.findall(".//filename"):
             f"Font declared in Font.xml is missing: {filename}")
 for fontset in fontsets:
     names = {font.findtext("name") for font in fontset.findall("font")}
-    require({"NovaSmall", "NovaMenu", "NovaInfo", "NovaTitle", "NovaHero", "NovaRank"} <= names,
-            f"Incomplete fontset: {fontset.attrib.get('id')}")
+    require({"font13", "NovaSmall", "NovaMenu", "NovaInfo", "NovaTitle", "NovaHero", "NovaRank"} <= names,
+            f"Incomplete fontset or missing mandatory font13: {fontset.attrib.get('id')}")
 
 # Validate all available Kodi colour theme XML files.
 required_colors = {
@@ -190,10 +193,22 @@ for required in (
 ):
     require(required in home, f"Home is missing expected feature: {required}")
 
-category_window = (ROOT / "1080i/CustomCategories.xml").read_text(encoding="utf-8")
-for required in ("Skin.SetString(NovaCategory1Name)", "Skin.SetPath(NovaCategory1Path)",
+category_window = (ROOT / "1080i/custom1110.xml").read_text(encoding="utf-8")
+for required in ("<window id=\"1110\">", "Skin.SetString(NovaCategory1Name)", "Skin.SetPath(NovaCategory1Path)",
                  "Skin.Reset(NovaCategory6Name)", "Skin.Reset(NovaCategory6Path)"):
     require(required in category_window, f"Custom category manager is missing: {required}")
+settings_window = (ROOT / "1080i/custom1111.xml").read_text(encoding="utf-8")
+require('<window id="1111">' in settings_window,
+        "NOVA appearance window must be custom1111.xml with window ID 1111")
+video_window = (ROOT / "1080i/MyVideoNav.xml").read_text(encoding="utf-8")
+require('<window id="videos">' in video_window and "<content" in video_window,
+        "Kodi videos navigation window is missing its standard definition")
+music_window = (ROOT / "1080i/MyMusicNav.xml").read_text(encoding="utf-8")
+require('<window id="music">' in music_window and "<content" in music_window,
+        "Kodi music navigation window is missing its standard definition")
+for obsolete_window in ("CustomCategories.xml", "NovaSettings.xml", "Movies.xml", "TVShows.xml", "Music.xml"):
+    require(not (ROOT / "1080i" / obsolete_window).exists(),
+            f"Obsolete, non-standard window file remains: {obsolete_window}")
 
 # Build the skin's real installable ZIP in a private work folder.
 skin_zip_name = f"{ADDON_ID}-{skin_version}.zip"
