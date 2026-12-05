@@ -35,6 +35,13 @@
       <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
       <onclick>VideoLibrary.Search</onclick><onleft>9003</onleft><onright>9005</onright>
     </control>
+    <control type="button" id="9005">
+      <left>1680</left><top>22</top><width>224</width><height>64</height>
+      <label></label><font>NovaSmall</font>
+      <textcolor>NovaWhite</textcolor><focusedcolor>NovaWhite</focusedcolor>
+      <texturefocus colordiffuse="NovaFocus">media/chip_focus.png</texturefocus>
+      <onclick>ActivateWindow(profiles)</onclick><onleft>9004</onleft><onright>9000</onright>
+    </control>
     <control type="image">
       <left>1710</left><top>22</top><width>62</width><height>62</height>
       <texture>$INFO[System.ProfileThumb]</texture><aspectratio>keep</aspectratio>
