@@ -120,7 +120,7 @@ for name in ("icon.png", "fanart.jpg"):
     write_bytes(repo_folder / name, fetch(f"{UPSTREAM}/{name}"))
 bootstrap = SITE / f"{REPO_ID}-{REPO_VERSION}.zip"
 zip_folder(repo_folder, bootstrap, REPO_ID)
-write_bytes(Path(str(bootstrap) + ".md5"), (md5(bootstrap.read_bytes()) + "\\n").encode("ascii"))
+write_bytes(Path(str(bootstrap) + ".md5"), (md5(bootstrap.read_bytes())).encode("ascii"))
 write_bytes(Path(str(bootstrap) + ".sha256"), (hashlib.sha256(bootstrap.read_bytes()).hexdigest() + "\\n").encode("ascii"))
 
 # Publish the bootstrap ZIP in the selected Kodi datadirs too, matching the
