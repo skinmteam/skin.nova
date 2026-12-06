@@ -6,7 +6,7 @@ A página pública do projeto oferece **um único ZIP de instalação**:
 
 Página: https://skinmteam.github.io/skin.nova/
 
-## Instalar a Visocinevs 1.0.6
+## Instalar a Visocinevs 1.0.6 (publicada no catálogo Nexus/Omega)
 
 Mantenha habilitado o **Kodi Add-on Repository** oficial. Ele é necessário para que o Kodi localize os scrapers TMDb e suas dependências transitivas.
 
@@ -27,7 +27,7 @@ A Visocinevs 1.0.6 declara no próprio `addon.xml`:
 
 São scrapers oficiais mantidos pela Team Kodi e publicados no **Kodi Add-on Repository**. O gerenciador do Kodi instala esses complementos e também resolve as dependências transitivas indicadas pelos respectivos manifestos (por exemplo, `xbmc.python`, `xbmc.metadata` e módulos adicionais quando exigidos pela versão do scraper).
 
-O NOVA Repository não contém cópias paralelas dos scrapers oficiais nem das APIs internas do Kodi. Isso evita duplicar complementos e permite que o Kodi escolha os pacotes compatíveis com Nexus, Omega ou Piers.
+O NOVA Repository não contém cópias paralelas dos scrapers oficiais nem das APIs internas do Kodi. Isso evita duplicar complementos e permite que o Kodi escolha os pacotes compatíveis com Nexus, Omega ou Piers. A página e os catálogos são gerados novamente após cada publicação validada da skin.
 
 ## Compatibilidade do Kodi
 
