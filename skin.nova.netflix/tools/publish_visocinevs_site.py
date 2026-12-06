@@ -40,9 +40,9 @@ def zip_folder(folder: Path, output: Path, addon_id: str) -> None:
 # Replace the legacy NOVA Netflix-style site payload. Keep the public root
 # deliberately simple: only the repository bootstrap ZIP is advertised.
 for path in list(SITE.iterdir()):
-    if path.is_file() and (path.name.endswith(".zip") or path.name in ("index.html", "addons.xml", "addons.xml.md5")):
+    if path.is_file() and (".zip" in path.name or path.name in ("index.html", "addons.xml", "addons.xml.md5")):
         path.unlink()
-    elif path.is_dir() and path.name in ("skin.nova.netflix", "repository.nova", "nexus", "omega"):
+    elif path.is_dir() and path.name in ("skin.nova.netflix", "repository.nova", "nexus", "omega", ".build"):
         shutil.rmtree(path)
 
 tree = json.loads(fetch(API_TREE))
@@ -73,7 +73,7 @@ for kodi_branch in ("nexus", "omega"):
                 datadir.text = f"{BASE}{kodi_branch}/"
     xml_data = ET.tostring(root, encoding="UTF-8", xml_declaration=True)
     write_bytes(SITE / kodi_branch / "addons.xml", xml_data)
-    write_bytes(SITE / kodi_branch / "addons.xml.md5", (md5(xml_data) + "\\n").encode("ascii"))
+    write_bytes(SITE / kodi_branch / "addons.xml.md5", (md5(xml_data) + "\n").encode("ascii"))
     catalogs[kodi_branch] = require_ids
 
 # Copy each catalogued add-on's complete published directory (package ZIP,
