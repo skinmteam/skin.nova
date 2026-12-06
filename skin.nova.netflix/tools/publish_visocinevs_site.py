@@ -13,6 +13,7 @@ API_TREE = "https://api.github.com/repos/skinmteam/skin.nova.cine/git/trees/main
 BASE = "https://skinmteam.github.io/skin.nova/"
 REPO_ID = "repository.nova"
 REPO_VERSION = "1.0.4"
+TMDB_DEPENDENCIES = {"metadata.themoviedb.org.python": "3.3.0", "metadata.tvshows.themoviedb.org.python": "1.7.14"}
 
 
 def fetch(url: str) -> bytes:
@@ -136,12 +137,13 @@ for branch in ("nexus", "omega"):
 for branch in ("nexus", "omega"):
     feed = ET.parse(SITE / branch / "addons.xml").getroot()
     skin = feed.find("addon[@id='skin.visocinevs']")
-    if skin is None or skin.attrib.get("version") != "1.0.5":
-        raise SystemExit(f"{branch}: Visocinevs 1.0.5 missing from catalog")
-    requirement = skin.find("requires/import[@addon='xbmc.gui']")
-    expected = "5.16.0" if branch == "nexus" else "5.17.0"
-    if requirement is None or requirement.attrib.get("version") != expected:
-        raise SystemExit(f"{branch}: incorrect xbmc.gui dependency")
+    if skin is None or skin.attrib.get("version") != "1.0.6":
+        raise SystemExit(f"{branch}: Visocinevs 1.0.6 missing from catalog")
+    imports = {node.attrib.get("addon"): node.attrib.get("version") for node in skin.findall("requires/import")}
+    expected_gui = "5.16.0" if branch == "nexus" else "5.17.0"
+    expected_imports = {"xbmc.gui": expected_gui, **TMDB_DEPENDENCIES}
+    if imports != expected_imports:
+        raise SystemExit(f"{branch}: wrong GUI/TMDb dependencies: {imports}")
     for addon_id in catalogs[branch]:
         version = addon_versions[addon_id]
         package = SITE / branch / addon_id / f"{addon_id}-{version}.zip"
@@ -173,7 +175,7 @@ small{color:#aab7c8}li{margin:.65em 0}
 <h2>Instalador único</h2>
 <p><strong>NOVA Repository 1.0.4</strong></p>
 <a class="download" href="repository.nova-1.0.4.zip">Baixar repository.nova-1.0.4.zip</a>
-<p><small>Este ZIP adiciona o catálogo ao Kodi. O Kodi baixa a skin e as dependências declaradas pelo catálogo quando você seleciona Instalar.</small></p>
+<p><small>Este ZIP adiciona o catálogo ao Kodi. Ao instalar a Visocinevs 1.0.6, o Kodi também instala os scrapers TMDb de filmes e séries e suas dependências. Mantenha habilitado o repositório oficial Kodi Add-on Repository.</small></p>
 </section>
 <h2>Como instalar</h2>
 <ol>
@@ -181,9 +183,9 @@ small{color:#aab7c8}li{margin:.65em 0}
 <li>Baixe o ZIP acima para o dispositivo.</li>
 <li>Abra Add-ons → Instalar de um arquivo ZIP e selecione <strong>repository.nova-1.0.4.zip</strong>.</li>
 <li>Depois vá a Add-ons → Instalar do repositório → <strong>NOVA Repository</strong> → Aparência → Skin.</li>
-<li>Escolha <strong>Visocinevs 1.0.5</strong> e pressione Instalar.</li>
+<li>Escolha <strong>Visocinevs 1.0.6</strong> e pressione Instalar.</li>
 </ol>
-<p>O catálogo seleciona os pacotes compatíveis com Kodi Nexus 20, Omega 21 e Piers 22.</p>
+<p>O catálogo seleciona os pacotes compatíveis com Kodi Nexus 20, Omega 21 e Piers 22. A instalação solicita automaticamente The Movie Database Python para filmes e TMDb TV Shows para séries. O repositório oficial do Kodi fornece esses complementos e resolve também as dependências internas deles.</p>
 <p><a href="https://github.com/skinmteam/skin.nova.cine">Código-fonte e validações no GitHub</a></p>
 </main></body></html>
 """
