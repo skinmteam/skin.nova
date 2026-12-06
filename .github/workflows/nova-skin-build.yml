@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'skin.nova.netflix/**'
+      - 'skin.nova.netflix/tools/publish_visocinevs_site.py'
       - '.github/workflows/nova-skin-build.yml'
   workflow_dispatch:
 permissions:
@@ -50,6 +51,23 @@ jobs:
         run: python skin.nova.netflix/tools/run_kodi_addon_checker.py --branch piers --skip-dependency-checks .kodi-check/skin/skin.nova.netflix .kodi-check/repository.nova
       - name: Check Kodi Q schema
         run: python skin.nova.netflix/tools/run_kodi_addon_checker.py --branch q --skip-dependency-checks .kodi-check/skin/skin.nova.netflix .kodi-check/repository.nova
+      - name: Replace legacy page output with NOVA Repository 1.0.4 and Visocinevs 1.0.5
+        run: python skin.nova.netflix/tools/publish_visocinevs_site.py
+      - name: Prepare the published Visocinevs and repository packages for Kodi checker
+        run: |
+          mkdir -p .kodi-check/pages-nexus .kodi-check/pages-omega .kodi-check/pages-repository
+          unzip -q site/nexus/skin.visocinevs/skin.visocinevs-1.0.5.zip -d .kodi-check/pages-nexus
+          unzip -q site/omega/skin.visocinevs/skin.visocinevs-1.0.5.zip -d .kodi-check/pages-omega
+          unzip -q site/repository.nova-1.0.4.zip -d .kodi-check/pages-repository
+      - name: Validate published Visocinevs 1.0.5 and NOVA Repository 1.0.4 with Kodi Nexus checker
+        run: |
+          python skin.nova.netflix/tools/run_kodi_addon_checker.py --branch nexus --skip-dependency-checks \\
+            .kodi-check/pages-nexus/skin.visocinevs \\
+            .kodi-check/pages-repository/repository.nova
+      - name: Validate published Visocinevs 1.0.5 with Kodi Omega checker
+        run: |
+          python skin.nova.netflix/tools/run_kodi_addon_checker.py --branch omega --skip-dependency-checks \\
+            .kodi-check/pages-omega/skin.visocinevs
       - name: Upload validated repository site
         uses: actions/upload-pages-artifact@v3
         with:
