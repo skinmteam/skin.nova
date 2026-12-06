@@ -6,24 +6,37 @@ A página pública do projeto oferece **um único ZIP de instalação**:
 
 Página: https://skinmteam.github.io/skin.nova/
 
-## Instalar a Visocinevs
+## Instalar a Visocinevs 1.0.6
 
-1. No Kodi, habilite **Fontes desconhecidas** em Configurações → Sistema → Add-ons.
+Mantenha habilitado o **Kodi Add-on Repository** oficial. Ele é necessário para que o Kodi localize os scrapers TMDb e suas dependências transitivas.
+
+1. Se o NOVA Repository 1.0.9 antigo estiver instalado, desinstale-o em Add-ons → Meus add-ons → Repositórios de add-ons.
 2. Baixe o único ZIP da página: `repository.nova-1.0.4.zip`.
 3. Abra Add-ons → Instalar de um arquivo ZIP e selecione esse arquivo.
 4. Acesse Add-ons → Instalar do repositório → **NOVA Repository** → Aparência → Skin.
-5. Escolha **Visocinevs 1.0.5** e pressione Instalar.
+5. Escolha **Visocinevs 1.0.6** e pressione Instalar.
 
-O ZIP de repositório é o instalador inicial. Depois que o repositório estiver registrado, o Kodi baixa a skin e instala automaticamente as dependências declaradas, desde que estejam disponíveis no catálogo selecionado. O ZIP não é um instalador offline que contém o Kodi nem componentes internos do aplicativo.
+O ZIP de repositório é o instalador inicial. Depois que o repositório estiver registrado, o Kodi baixa a skin e instala automaticamente suas dependências obrigatórias, desde que os repositórios correspondentes estejam habilitados.
 
-## Dependência e catálogo
+## Dependências TMDb
 
-A Visocinevs depende de `xbmc.gui`, que é parte do Kodi. Não é um ZIP de terceiro e não deve ser duplicado no site. Os catálogos Nexus e Omega/Piers fornecem o manifesto ABI correspondente e os pacotes de add-ons publicados.
+A Visocinevs 1.0.6 declara no próprio `addon.xml`:
+
+- `metadata.themoviedb.org.python >= 3.3.0` — The Movie Database Python, scraper de filmes.
+- `metadata.tvshows.themoviedb.org.python >= 1.7.14` — TMDb TV Shows, scraper de séries.
+
+São scrapers oficiais mantidos pela Team Kodi e publicados no **Kodi Add-on Repository**. O gerenciador do Kodi instala esses complementos e também resolve as dependências transitivas indicadas pelos respectivos manifestos (por exemplo, `xbmc.python`, `xbmc.metadata` e módulos adicionais quando exigidos pela versão do scraper).
+
+O NOVA Repository não contém cópias paralelas dos scrapers oficiais nem das APIs internas do Kodi. Isso evita duplicar complementos e permite que o Kodi escolha os pacotes compatíveis com Nexus, Omega ou Piers.
+
+## Compatibilidade do Kodi
 
 - Kodi Nexus 20: `xbmc.gui 5.16.0`
 - Kodi Omega 21 / Piers 22: `xbmc.gui 5.17.0`
 
-O fluxo de publicação monta o site com o ZIP do repositório na raiz, os catálogos e seus checksums, e os pacotes listados nos catálogos. A página principal não oferece ZIP antigo da skin NOVA Netflix-style nem um segundo ZIP de skin.
+## Publicação
+
+A página principal oferece somente `repository.nova-1.0.4.zip`. Os catálogos, checksums e pacotes da skin ficam nos diretórios de dados do repositório; os scrapers TMDb são baixados pelo Kodi a partir do repositório oficial.
 
 ## Fontes
 
