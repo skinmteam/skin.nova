@@ -8,8 +8,9 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
-UPSTREAM = "https://raw.githubusercontent.com/skinmteam/skin.nova.cine/main"
-API_TREE = "https://api.github.com/repos/skinmteam/skin.nova.cine/git/trees/main?recursive=1"
+UPSTREAM_BASE = "https://raw.githubusercontent.com/skinmteam/skin.nova.cine"
+API_COMMIT = "https://api.github.com/repos/skinmteam/skin.nova.cine/commits/main"
+API_TREE_BASE = "https://api.github.com/repos/skinmteam/skin.nova.cine/git/trees"
 BASE = "https://skinmteam.github.io/skin.nova/"
 REPO_ID = "repository.nova"
 REPO_VERSION = "1.0.4"
@@ -46,6 +47,11 @@ for path in list(SITE.iterdir()):
     elif path.is_dir() and path.name in ("skin.nova.netflix", "repository.nova", "nexus", "omega", ".build"):
         shutil.rmtree(path)
 
+# Pin every raw-file download to the exact source commit. This avoids a
+# GitHub raw CDN cache returning an older addons.xml beside a newer ZIP tree.
+source_commit = json.loads(fetch(API_COMMIT))["sha"]
+UPSTREAM = f"{UPSTREAM_BASE}/{source_commit}"
+API_TREE = f"{API_TREE_BASE}/{source_commit}?recursive=1"
 tree = json.loads(fetch(API_TREE))
 paths = [item["path"] for item in tree["tree"] if item.get("type") == "blob"]
 catalogs = {}
